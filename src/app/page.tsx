@@ -64,8 +64,7 @@ const projects = [
     note: "90% categorisation accuracy · 50× faster and cheaper processing · 80% better merchant clarity, 50% better data quality.",
     tags: ["Event-driven", "ETL · AWS", "CI/CD"],
     shot: "aiaccountant.com — AI transaction categorisation",
-    visual: "image" as const,
-    image: "/images/aiaccountant.png",
+    visual: "transaction" as const,
   },
 ];
 
@@ -122,113 +121,166 @@ const toolkit: { title: string; content: ReactNode }[] = [
   },
 ];
 
-function WindowChrome({ children }: { children: ReactNode }) {
+const diagramLabelStyle: CSSProperties = {
+  font: `400 10px/1 ${JM}`,
+  letterSpacing: ".08em",
+  fill: "var(--textLight)",
+};
+
+function DocGlyph({ x, y, w = 26, h = 32 }: { x: number; y: number; w?: number; h?: number }) {
+  const fold = 8;
   return (
-    <div style={{ width: "100%", height: "100%", background: "#f4f5f7", display: "flex", flexDirection: "column" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "10px 14px", borderBottom: "1px solid #e4e6ea", flex: "none" }}>
-        <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#ff5f57" }} />
-        <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#febc2e" }} />
-        <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#28c840" }} />
-      </div>
-      <div style={{ flex: 1, display: "flex", minHeight: 0 }}>{children}</div>
-    </div>
+    <g fill="none" stroke="var(--lineStrong)" strokeWidth={1.4}>
+      <path d={`M${x} ${y} H${x + w - fold} L${x + w} ${y + fold} V${y + h} H${x} Z`} />
+      <path d={`M${x + w - fold} ${y} V${y + fold} H${x + w}`} />
+      <line x1={x + 5} y1={y + h - 12} x2={x + w - 5} y2={y + h - 12} />
+      <line x1={x + 5} y1={y + h - 7} x2={x + w - 9} y2={y + h - 7} />
+    </g>
   );
 }
 
-function ReportShot() {
-  const chapters: { label: string; state: "done" | "active" | "pending" }[] = [
-    { label: "1. Executive Summary", state: "done" },
-    { label: "2. Risk Assessment", state: "done" },
-    { label: "3. Controls Testing", state: "active" },
-    { label: "4. Findings", state: "pending" },
+function ReportDiagram() {
+  const docs = [
+    { x: 34, y: 36 },
+    { x: 34, y: 90 },
+    { x: 34, y: 144 },
+    { x: 34, y: 198 },
   ];
+  const hub = { x: 156, y: 150 };
   return (
-    <WindowChrome>
-      <div style={{ width: 112, borderRight: "1px solid #e4e6ea", padding: "12px 10px", display: "flex", flexDirection: "column", gap: 9, flex: "none" }}>
-        {chapters.map((c) => (
-          <div key={c.label} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 9, color: c.state === "pending" ? "#a7adb8" : "#2b2f38", fontWeight: c.state === "active" ? 700 : 500 }}>
-            <span style={{ width: 12, height: 12, borderRadius: "50%", flex: "none", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, lineHeight: 1, background: c.state === "done" ? "#1fae63" : c.state === "active" ? "#2563eb" : "#e4e6ea", color: c.state === "pending" ? "#a7adb8" : "#fff" }}>
-              {c.state === "done" ? "✓" : c.state === "active" ? "…" : ""}
-            </span>
-            {c.label}
-          </div>
-        ))}
-      </div>
-      <div style={{ flex: 1, padding: "13px 16px", display: "flex", flexDirection: "column", gap: 7 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 2 }}>
-          <span style={{ fontSize: 11, fontWeight: 700, color: "#1c1f26" }}>Controls Testing</span>
-          <span style={{ fontSize: 7.5, padding: "2px 6px", borderRadius: 4, background: "#e6f4ea", color: "#1fae63", fontWeight: 700 }}>Chapter validated</span>
-        </div>
-        {[100, 92, 96, 60].map((w, i) => (
-          <div key={i} style={{ height: 6, borderRadius: 3, width: `${w}%`, background: "#e4e6ea" }} />
-        ))}
-        <div style={{ margin: "4px 0", padding: 8, borderLeft: "3px solid #2563eb", background: "#eef3fd", display: "flex", flexDirection: "column", gap: 5 }}>
-          {[100, 88, 70].map((w, i) => (
-            <div key={i} style={{ height: 5, borderRadius: 3, width: `${w}%`, background: "#c7d9f5" }} />
-          ))}
-        </div>
-        {[95, 80, 90, 55].map((w, i) => (
-          <div key={i} style={{ height: 6, borderRadius: 3, width: `${w}%`, background: "#e4e6ea" }} />
-        ))}
-      </div>
-    </WindowChrome>
+    <svg viewBox="0 0 400 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      {docs.map((d) => (
+        <g key={`${d.x}-${d.y}`}>
+          <line x1={d.x + 26} y1={d.y + 16} x2={hub.x - 10} y2={hub.y} stroke="var(--line)" strokeWidth={1.2} />
+          <DocGlyph x={d.x} y={d.y} />
+        </g>
+      ))}
+      <circle cx={hub.x} cy={hub.y} r={9} fill="var(--bgLight)" stroke="var(--accentText)" strokeWidth={1.6} />
+      <line x1={hub.x + 9} y1={hub.y} x2={244} y2={hub.y} stroke="var(--accentText)" strokeWidth={1.6} />
+
+      <rect x={252} y={98} width={92} height={116} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.3} />
+      <rect x={260} y={90} width={92} height={116} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.3} />
+      <rect x={268} y={82} width={92} height={116} rx={4} fill="var(--bgLight)" stroke="var(--accentText)" strokeWidth={1.6} />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <line key={i} x1={280} y1={106 + i * 17} x2={340} y2={106 + i * 17} stroke="var(--line)" strokeWidth={1.3} />
+      ))}
+
+      <circle cx={362} cy={82} r={13} fill="var(--accentText)" />
+      <path d="M356 82 l4 4 l8 -8" fill="none" stroke="var(--bgLight)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+
+      <text x={34} y={258} style={diagramLabelStyle}>PDF · DOCX · XLS · IMG</text>
+      <text x={272} y={224} style={diagramLabelStyle}>REPORT</text>
+    </svg>
   );
 }
 
-function ChatShot() {
-  const bars = [40, 65, 52, 78, 60, 88, 74];
+function ChatDiagram() {
+  const bars = [18, 32, 25, 44, 30, 50, 37];
   return (
-    <WindowChrome>
-      <div style={{ flex: 1, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 10, background: "#fff" }}>
-        <div style={{ alignSelf: "flex-end", maxWidth: "78%", background: "#0d9488", color: "#fff", fontSize: 9.5, lineHeight: 1.4, padding: "8px 10px", borderRadius: "10px 10px 2px 10px" }}>
-          How is Q3 revenue trending vs forecast by region?
-        </div>
-        <div style={{ alignSelf: "flex-start", maxWidth: "88%", background: "#eef5f4", color: "#1c1f26", fontSize: 9.5, lineHeight: 1.4, padding: "10px 12px", borderRadius: "10px 10px 10px 2px", display: "flex", flexDirection: "column", gap: 8 }}>
-          <span>EU is outperforming forecast by 12% — here&apos;s the breakdown:</span>
-          <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 52 }}>
-            {bars.map((h, i) => (
-              <div key={i} style={{ width: 10, height: `${h}%`, borderRadius: 2, background: i === 5 ? "#0d9488" : "#bfe6e1" }} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </WindowChrome>
+    <svg viewBox="0 0 400 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      <path
+        d="M188 44 h148 a10 10 0 0 1 10 10 v32 a10 10 0 0 1 -10 10 h-114 l-22 18 l4 -18 h-16 a10 10 0 0 1 -10 -10 v-32 a10 10 0 0 1 10 -10 Z"
+        fill="none"
+        stroke="var(--lineStrong)"
+        strokeWidth={1.4}
+      />
+      <line x1={206} y1={64} x2={318} y2={64} stroke="var(--lineStrong)" strokeWidth={1.4} />
+      <line x1={206} y1={78} x2={278} y2={78} stroke="var(--lineStrong)" strokeWidth={1.4} />
+
+      {[0, 1, 2, 3].map((i) => (
+        <circle key={i} cx={214 - i * 22} cy={122 + i * 9} r={2.2} fill="var(--accentText)" opacity={0.3 + i * 0.18} />
+      ))}
+
+      <path
+        d="M48 150 h234 a12 12 0 0 1 12 12 v76 a12 12 0 0 1 -12 12 h-192 l-22 20 l4 -20 h-20 a12 12 0 0 1 -12 -12 v-76 a12 12 0 0 1 12 -12 Z"
+        fill="var(--bgLight)"
+        stroke="var(--accentText)"
+        strokeWidth={1.6}
+      />
+      <line x1={64} y1={174} x2={232} y2={174} stroke="var(--line)" strokeWidth={1.3} />
+
+      {bars.map((h, i) => (
+        <rect key={i} x={64 + i * 26} y={240 - h} width={14} height={h} rx={2} fill={i === 5 ? "var(--accentText)" : "var(--line)"} />
+      ))}
+      <polyline
+        points={bars.map((h, i) => `${64 + i * 26 + 7},${240 - h - 7}`).join(" ")}
+        fill="none"
+        stroke="var(--accentText)"
+        strokeWidth={1.2}
+        opacity={0.55}
+      />
+    </svg>
   );
 }
 
-function DashboardShot() {
-  const vitals = [
-    { label: "Heart rate", value: "72 bpm" },
-    { label: "Blood pressure", value: "118/76" },
-    { label: "Glucose", value: "96 mg/dL" },
+function RecordGlyph({ x, y, w = 44, h = 26 }: { x: number; y: number; w?: number; h?: number }) {
+  return (
+    <g fill="none" stroke="var(--lineStrong)" strokeWidth={1.4}>
+      <rect x={x} y={y} width={w} height={h} rx={4} />
+      <circle cx={x + 12} cy={y + h / 2} r={4} />
+      <line x1={x + 22} y1={y + h / 2 - 4} x2={x + w - 6} y2={y + h / 2 - 4} />
+      <line x1={x + 22} y1={y + h / 2 + 4} x2={x + w - 14} y2={y + h / 2 + 4} />
+    </g>
+  );
+}
+
+function TransactionDiagram() {
+  const sources = [
+    { x: 28, y: 52 },
+    { x: 28, y: 132 },
+    { x: 28, y: 212 },
   ];
-  const patients = ["A. Mehta", "R. Iyer", "S. Naik"];
+  const hub = { x: 172, y: 150 };
   return (
-    <WindowChrome>
-      <div style={{ width: 90, borderRight: "1px solid #e4e6ea", padding: "12px 8px", display: "flex", flexDirection: "column", gap: 8, flex: "none" }}>
-        {patients.map((name, i) => (
-          <div key={name} style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 6px", borderRadius: 6, background: i === 0 ? "#f1eafd" : "transparent" }}>
-            <span style={{ width: 16, height: 16, borderRadius: "50%", background: i === 0 ? "#7c3aed" : "#d8dbe2", color: "#fff", fontSize: 7, display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>{name[0]}</span>
-            <span style={{ fontSize: 8, color: i === 0 ? "#1c1f26" : "#9096a1", fontWeight: i === 0 ? 700 : 500 }}>{name}</span>
-          </div>
-        ))}
-      </div>
-      <div style={{ flex: 1, padding: "12px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
-        <span style={{ fontSize: 10, fontWeight: 700, color: "#1c1f26" }}>Anjali Mehta · 58</span>
-        <div style={{ display: "flex", gap: 6 }}>
-          {vitals.map((v) => (
-            <div key={v.label} style={{ flex: 1, padding: "6px 8px", borderRadius: 6, background: "#f8f6fd", border: "1px solid #ece7fa" }}>
-              <div style={{ fontSize: 6.5, color: "#9096a1" }}>{v.label}</div>
-              <div style={{ fontSize: 9, fontWeight: 700, color: "#1c1f26" }}>{v.value}</div>
-            </div>
-          ))}
-        </div>
-        <div style={{ marginTop: 2, padding: "8px 10px", borderRadius: 6, background: "#7c3aed", color: "#fff" }}>
-          <div style={{ fontSize: 7, letterSpacing: ".08em", textTransform: "uppercase", opacity: 0.85, marginBottom: 4 }}>AI summary</div>
-          <div style={{ fontSize: 8.5, lineHeight: 1.5 }}>Vitals stable this week. Sodium intake trending high — diet plan adjusted, low-salt recipes added.</div>
-        </div>
-      </div>
-    </WindowChrome>
+    <svg viewBox="0 0 400 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      {sources.map((s) => (
+        <g key={`${s.x}-${s.y}`}>
+          <line x1={s.x + 44} y1={s.y + 13} x2={hub.x - 10} y2={hub.y} stroke="var(--line)" strokeWidth={1.2} />
+          <RecordGlyph x={s.x} y={s.y} />
+        </g>
+      ))}
+      <circle cx={hub.x} cy={hub.y} r={9} fill="var(--bgLight)" stroke="var(--accentText)" strokeWidth={1.6} />
+      <line x1={hub.x + 9} y1={hub.y} x2={260} y2={hub.y} stroke="var(--accentText)" strokeWidth={1.6} />
+
+      <rect x={268} y={98} width={92} height={116} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.3} />
+      <rect x={276} y={90} width={92} height={116} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.3} />
+      <rect x={284} y={82} width={92} height={116} rx={4} fill="var(--bgLight)" stroke="var(--accentText)" strokeWidth={1.6} />
+      <line x1={296} y1={106} x2={356} y2={106} stroke="var(--line)" strokeWidth={1.3} />
+      <rect x={296} y={118} width={54} height={16} rx={8} fill="none" stroke="var(--accentText)" strokeWidth={1.4} />
+      <line x1={296} y1={148} x2={356} y2={148} stroke="var(--line)" strokeWidth={1.3} />
+      <rect x={296} y={160} width={40} height={16} rx={8} fill="none" stroke="var(--line)" strokeWidth={1.4} />
+
+      <circle cx={378} cy={82} r={13} fill="var(--accentText)" />
+      <path d="M372 82 l4 4 l8 -8" fill="none" stroke="var(--bgLight)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+
+      <text x={28} y={258} style={diagramLabelStyle}>AMAZON · WALMART · BANK</text>
+      <text x={288} y={224} style={diagramLabelStyle}>CATEGORY</text>
+    </svg>
+  );
+}
+
+function VitalsDiagram() {
+  return (
+    <svg viewBox="0 0 400 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+      <circle cx={40} cy={150} r={10} fill="var(--bgLight)" stroke="var(--lineStrong)" strokeWidth={1.6} />
+      <polyline
+        points="50,150 108,150 126,150 140,108 156,192 170,150 188,150 206,150 222,108 238,192 254,150 270,150 300,150"
+        fill="none"
+        stroke="var(--accentText)"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <rect x={314} y={104} width={62} height={84} rx={4} fill="var(--bgLight)" stroke="var(--line)" strokeWidth={1.3} />
+      {[0, 1, 2, 3].map((i) => (
+        <line key={i} x1={325} y1={128 + i * 16} x2={365} y2={128 + i * 16} stroke="var(--line)" strokeWidth={1.3} />
+      ))}
+      <circle cx={362} cy={108} r={9} fill="var(--accentText)" />
+      <path d="M357 108 l3.5 3.5 l7 -7" fill="none" stroke="var(--bgLight)" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+
+      <text x={40} y={216} style={diagramLabelStyle}>PATIENT</text>
+      <text x={314} y={210} style={diagramLabelStyle}>SUMMARY</text>
+    </svg>
   );
 }
 
@@ -681,15 +733,14 @@ export default function Home() {
             );
             const shot = (
               <div key={`${project.n}-shot`} className="shot-card" style={shotCardStyle} role="img" aria-label={project.shot}>
-                {project.visual === "image" ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={project.image} alt={project.shot} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                ) : project.visual === "report" ? (
-                  <ReportShot />
+                {project.visual === "report" ? (
+                  <ReportDiagram />
                 ) : project.visual === "chat" ? (
-                  <ChatShot />
+                  <ChatDiagram />
+                ) : project.visual === "dashboard" ? (
+                  <VitalsDiagram />
                 ) : (
-                  <DashboardShot />
+                  <TransactionDiagram />
                 )}
               </div>
             );
