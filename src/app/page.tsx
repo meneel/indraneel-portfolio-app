@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { spaceGrotesk, jetbrainsMono } from "./fonts";
 
 const SG = spaceGrotesk.style.fontFamily;
@@ -13,6 +13,19 @@ function seg(p: number, a: number, b: number) {
 function runway() {
   return window.innerHeight * 1.6; // must match the 160vh spacer below
 }
+
+const headlinePrefix = "Production-ready AI systems, engineered for ";
+const headlineEndings = [
+  "the enterprise",
+  "RAG at scale",
+  "production LLM workloads",
+  "agentic workflows",
+  "multi-agent orchestration",
+  "enterprise security",
+  "regulated industries",
+  "audit-grade compliance",
+  "security-critical deployments",
+];
 
 const stats = [
   { value: "100+", label: "analyst roles automated" },
@@ -226,35 +239,50 @@ function RecordGlyph({ x, y, w = 44, h = 26 }: { x: number; y: number; w?: numbe
 
 function TransactionDiagram() {
   const sources = [
-    { x: 28, y: 52 },
-    { x: 28, y: 132 },
-    { x: 28, y: 212 },
+    { x: 8, y: 40 },
+    { x: 8, y: 108 },
+    { x: 8, y: 176 },
   ];
-  const hub = { x: 172, y: 150 };
+  const hex = { x: 128, y: 150 };
+  const hexPoints = "154,150 141,173 115,173 102,150 115,127 141,127";
   return (
     <svg viewBox="0 0 400 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
       {sources.map((s) => (
         <g key={`${s.x}-${s.y}`}>
-          <line x1={s.x + 44} y1={s.y + 13} x2={hub.x - 10} y2={hub.y} stroke="var(--line)" strokeWidth={1.2} />
+          <line x1={s.x + 44} y1={s.y + 13} x2={102} y2={hex.y} stroke="var(--line)" strokeWidth={1.2} />
           <RecordGlyph x={s.x} y={s.y} />
         </g>
       ))}
-      <circle cx={hub.x} cy={hub.y} r={9} fill="var(--bgLight)" stroke="var(--accentText)" strokeWidth={1.6} />
-      <line x1={hub.x + 9} y1={hub.y} x2={260} y2={hub.y} stroke="var(--accentText)" strokeWidth={1.6} />
 
-      <rect x={268} y={98} width={92} height={116} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.3} />
-      <rect x={276} y={90} width={92} height={116} rx={4} fill="none" stroke="var(--line)" strokeWidth={1.3} />
-      <rect x={284} y={82} width={92} height={116} rx={4} fill="var(--bgLight)" stroke="var(--accentText)" strokeWidth={1.6} />
-      <line x1={296} y1={106} x2={356} y2={106} stroke="var(--line)" strokeWidth={1.3} />
-      <rect x={296} y={118} width={54} height={16} rx={8} fill="none" stroke="var(--accentText)" strokeWidth={1.4} />
-      <line x1={296} y1={148} x2={356} y2={148} stroke="var(--line)" strokeWidth={1.3} />
-      <rect x={296} y={160} width={40} height={16} rx={8} fill="none" stroke="var(--line)" strokeWidth={1.4} />
+      {/* merchant knowledge base feeding the model via RAG */}
+      <ellipse cx={128} cy={42} rx={18} ry={6} fill="var(--bgLight)" stroke="var(--lineStrong)" strokeWidth={1.4} />
+      <path d="M110 42 V62 A18 6 0 0 0 146 62 V42" fill="none" stroke="var(--lineStrong)" strokeWidth={1.4} />
+      <line x1={128} y1={62} x2={128} y2={127} stroke="var(--line)" strokeWidth={1.2} strokeDasharray="3 3" />
+      <text x={150} y={54} style={diagramLabelStyle}>MERCHANT KB</text>
 
-      <circle cx={378} cy={82} r={13} fill="var(--accentText)" />
-      <path d="M372 82 l4 4 l8 -8" fill="none" stroke="var(--bgLight)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+      <polygon points={hexPoints} fill="var(--bgLight)" stroke="var(--accentText)" strokeWidth={1.6} />
+      <circle cx={hex.x} cy={hex.y} r={4} fill="var(--accentText)" />
 
-      <text x={28} y={258} style={diagramLabelStyle}>AMAZON · WALMART · BANK</text>
-      <text x={288} y={224} style={diagramLabelStyle}>CATEGORY</text>
+      <line x1={154} y1={hex.y} x2={164} y2={hex.y} stroke="var(--accentText)" strokeWidth={1.6} />
+      <rect x={164} y={136} width={76} height={28} rx={14} fill="var(--bgLight)" stroke="var(--accentText)" strokeWidth={1.6} />
+
+      <circle cx={232} cy={122} r={11} fill="var(--accentText)" />
+      <path d="M227 122 l3 3 l7 -7" fill="none" stroke="var(--bgLight)" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* categorised transaction pushed out to accounting software */}
+      <path d="M240 150 H266 M266 150 L300 116 M266 150 L300 184" fill="none" stroke="var(--line)" strokeWidth={1.2} />
+      {[96, 164].map((ty) => (
+        <g key={ty} fill="none" stroke="var(--lineStrong)" strokeWidth={1.4}>
+          <rect x={300} y={ty} width={40} height={40} rx={6} />
+          <line x1={308} y1={ty + 12} x2={332} y2={ty + 12} />
+          <line x1={308} y1={ty + 20} x2={332} y2={ty + 20} />
+          <line x1={308} y1={ty + 28} x2={324} y2={ty + 28} />
+        </g>
+      ))}
+
+      <text x={8} y={258} style={diagramLabelStyle}>AMAZON · WALMART · BANK</text>
+      <text x={160} y={192} style={diagramLabelStyle}>CATEGORY · 90%</text>
+      <text x={288} y={258} style={diagramLabelStyle}>ZOHO · TALLY</text>
     </svg>
   );
 }
@@ -303,6 +331,45 @@ const shotCardStyle: CSSProperties = {
 export default function Home() {
   const [p, setP] = useState(0);
   const [open, setOpen] = useState(0);
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [typed, setTyped] = useState("");
+  const [deleting, setDeleting] = useState(false);
+  const [typedHeight, setTypedHeight] = useState<number>();
+  const [maxTypedHeight, setMaxTypedHeight] = useState<number>();
+  const typedRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (typedRef.current) setTypedHeight(typedRef.current.scrollHeight);
+  }, [typed]);
+
+  useLayoutEffect(() => {
+    if (!measureRef.current) return;
+    const heights = Array.from(measureRef.current.children).map((c) => (c as HTMLElement).scrollHeight);
+    setMaxTypedHeight(Math.max(...heights, 0));
+  }, []);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTyped(headlineEndings[0]);
+      return;
+    }
+    const full = headlineEndings[phraseIdx];
+    let delay = deleting ? 28 : 45;
+    if (!deleting && typed === full) delay = 1500;
+    else if (deleting && typed === "") delay = 300;
+    const t = setTimeout(() => {
+      if (!deleting && typed === full) {
+        setDeleting(true);
+      } else if (deleting && typed === "") {
+        setDeleting(false);
+        setPhraseIdx((i) => (i + 1) % headlineEndings.length);
+      } else {
+        setTyped(full.slice(0, typed.length + (deleting ? -1 : 1)));
+      }
+    }, delay);
+    return () => clearTimeout(t);
+  }, [typed, deleting, phraseIdx]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -646,8 +713,35 @@ export default function Home() {
                 RAG · LLMs · Agentic systems
               </p>
             </div>
-            <h1 style={{ margin: 0, font: `700 clamp(42px,8.6vw,124px)/1.02 ${SG}`, letterSpacing: "-.035em", maxWidth: "16ch", textWrap: "balance" }}>
-              I build AI systems that replace<span style={{ color: "var(--accentText)" }}> analyst teams</span>
+            <h1 style={{ margin: 0 }}>
+              <div style={{ font: `700 clamp(32px,5.6vw,76px)/1.12 ${SG}`, letterSpacing: "-.025em", maxWidth: "22ch" }}>
+                {headlinePrefix}
+              </div>
+              <div style={{ position: "relative", margin: "clamp(6px,1vw,14px) 0 0" }}>
+                <div
+                  ref={measureRef}
+                  aria-hidden="true"
+                  style={{ position: "absolute", inset: "0 0 auto 0", visibility: "hidden", pointerEvents: "none" }}
+                >
+                  {headlineEndings.map((e) => (
+                    <div key={e} style={{ font: `700 clamp(34px,8.6vw,116px)/1.02 ${SG}`, letterSpacing: "-.035em" }}>
+                      {e}
+                    </div>
+                  ))}
+                </div>
+                <div
+                  style={{
+                    height: typedHeight,
+                    overflow: "hidden",
+                    transition: "height 0.25s var(--ease)",
+                  }}
+                >
+                  <div ref={typedRef} style={{ font: `700 clamp(34px,8.6vw,116px)/1.02 ${SG}`, letterSpacing: "-.035em" }}>
+                    <span style={{ color: "var(--accentText)" }}>{typed}</span>
+                    <span className="caret" style={{ color: "var(--accentText)" }}>|</span>
+                  </div>
+                </div>
+              </div>
             </h1>
             <p style={{ margin: "clamp(24px,3vw,40px) 0 0", maxWidth: "56ch", font: `400 clamp(16px,1.3vw,19px)/1.6 ${SG}`, color: "var(--textBody)" }}>
               4+ years shipping production RAG, LLM and agentic systems — turning 4,000-page audits, biopharma research and financial operations into work software does on its own.
@@ -680,12 +774,17 @@ export default function Home() {
                   border: "2px solid var(--lineStrong)",
                   color: "var(--text)",
                   font: `500 15px/1 ${SG}`,
-                  clipPath: "polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)",
                 }}
               >
                 Get in touch
               </a>
             </div>
+            <div
+              style={{
+                height: maxTypedHeight !== undefined ? Math.max(0, maxTypedHeight - (typedHeight ?? 0)) : 0,
+                transition: "height 0.25s var(--ease)",
+              }}
+            />
           </div>
           <div
             data-reveal
