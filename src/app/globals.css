@@ -1,0 +1,140 @@
+:root {
+  --bg: oklch(17.76% 0 0);
+  --bgLight: oklch(21.78% 0 0);
+  --accent: oklch(84.42% 0.19 202.24);
+  --text: #fff;
+  --textBody: rgba(255, 255, 255, 0.8);
+  --textLight: rgba(255, 255, 255, 0.6);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --line: rgba(255, 255, 255, 0.12);
+  --lineStrong: rgba(255, 255, 255, 0.22);
+  --ghost: rgba(255, 255, 255, 0.14);
+  --stripe: rgba(255, 255, 255, 0.045);
+  --accentText: var(--accent);
+  --accentFill: var(--accent);
+  --onAccent: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-space-grotesk), system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accentFill);
+  color: var(--onAccent);
+}
+
+a {
+  color: var(--accentText);
+  text-decoration: none;
+  transition: opacity 0.2s var(--ease);
+}
+a:hover {
+  opacity: 0.7;
+}
+
+:focus-visible {
+  outline: 4px solid var(--text);
+  outline-offset: 4px;
+}
+
+@keyframes blobA {
+  0% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.18);
+  }
+  100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+}
+@keyframes blobB {
+  0% {
+    transform: translate3d(4%, 6%, 0) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(0.9);
+  }
+  100% {
+    transform: translate3d(4%, 6%, 0) scale(1.1);
+  }
+}
+@keyframes cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(9px);
+    opacity: 1;
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+}
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* interactive states (replace design-tool `style-hover`) */
+.nav-link {
+  color: var(--textLight);
+}
+.nav-link:hover {
+  color: var(--text);
+  border-bottom-color: var(--accentText);
+  opacity: 1;
+}
+
+.btn {
+  transition: transform 0.3s var(--ease);
+}
+.btn:hover {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.shot-card {
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+.shot-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accentText);
+}
+
+.toolkit-row:hover {
+  opacity: 0.75;
+}

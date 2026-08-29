@@ -1,0 +1,842 @@
+"use client";
+
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { spaceGrotesk, jetbrainsMono } from "./fonts";
+
+const SG = spaceGrotesk.style.fontFamily;
+const JM = jetbrainsMono.style.fontFamily;
+
+function seg(p: number, a: number, b: number) {
+  return Math.max(0, Math.min(1, (p - a) / (b - a)));
+}
+
+function runway() {
+  return window.innerHeight * 1.6; // must match the 160vh spacer below
+}
+
+const stats = [
+  { value: "100+", label: "analyst roles automated" },
+  { value: "₹2.9 Cr", label: "GTV lift on Forex flows" },
+  { value: "~40%", label: "faster insight delivery" },
+  { value: "60–70%", label: "less manual reporting" },
+];
+
+const projects = [
+  {
+    n: "01",
+    title: "Enterprise Report Generation Platform",
+    org: "Greychain AI · 2026 → present",
+    description:
+      "Lead engineer on a platform that writes 3,000–4,000 page audit reports on its own. It pulls PDFs, DOCX, Excel and images straight from SharePoint, maps them against an auto-extracted table of contents, then hands each section to its own LLM writer agent with the right reference material. Chapter-level validation, version control and section-scoped chat assistants mean it ships with almost no manual intervention.",
+    note: "Replaced teams of 100+ analysts · multi-month cycles compressed to weeks · in production with 2 large auditing firms after penetration testing.",
+    tags: ["RAG", "Multi-agent orchestration", "Microsoft Graph API", "FastAPI"],
+    shot: "report builder — chapter validation view",
+    visual: "report" as const,
+  },
+  {
+    n: "02",
+    title: "AlfaTRx — Biopharma Intelligence",
+    org: "Anervea.AI · 2025",
+    description:
+      "An analytics chatbot that lets biopharma teams ask their data questions in plain English — NL-SQL, RAG and semantic search running underneath, answers streamed back over websockets with AI-generated Highcharts built in. UX decisions were grounded in user-psychology research, and adoption moved with it.",
+    note: "~40% faster insight delivery · significant engagement gains after UX optimisation.",
+    tags: ["NL-SQL", "Semantic search", "Websockets", "Langchain"],
+    shot: "AlfaTRx chat with generated Highcharts",
+    visual: "chat" as const,
+  },
+  {
+    n: "03",
+    title: "Care-Easy — Doctor's AI Companion",
+    org: "Anervea.AI · 2025",
+    description:
+      "Backend for a doctor-facing platform that watches patients in real time and writes its own reports — personalised diet plans, plain-language summaries, progress dashboards. NLP and LLM pipelines turn prescriptions, diagnostics and clinical notes into explanations patients can actually follow.",
+    note: "60–70% less manual reporting for doctors · ≈3× better patient comprehension · hundreds of interactions per day.",
+    tags: ["Generative AI", "spaCy / NLTK", "Real-time APIs"],
+    shot: "patient dashboard with generated summary",
+    visual: "dashboard" as const,
+  },
+  {
+    n: "04",
+    title: "aiaccountant.com — Financial Automation",
+    org: "Karbon Card · 2024–2025",
+    description:
+      "An event-driven platform that reads a transaction and knows what it is — generative AI and RAG for categorisation and merchant understanding, backed by AWS ETL pipelines that turn raw Amazon and Walmart data into AI-ready structure.",
+    note: "90% categorisation accuracy · 50× faster and cheaper processing · 80% better merchant clarity, 50% better data quality.",
+    tags: ["Event-driven", "ETL · AWS", "CI/CD"],
+    shot: "aiaccountant.com — AI transaction categorisation",
+    visual: "image" as const,
+    image: "/images/aiaccountant.png",
+  },
+];
+
+const experience = [
+  {
+    period: "Jan 2026 — Present",
+    place: "Remote",
+    title: "AI Engineer · Greychain AI",
+    description:
+      "Core technical decision-maker on the enterprise report-generation platform — built the ingestion, templating and validation layers end to end and shipped it to production with enterprise security controls. When a production database was lost and both internal recovery and AWS support came up empty, rebuilt ~80% of it from system logs.",
+  },
+  {
+    period: "Jun 2025 — Dec 2025",
+    place: "Pune, India",
+    title: "AI/ML Engineer · Anervea.AI",
+    description:
+      "Led AlfaTRx end to end and built the Care-Easy backend alongside it. Designed the NLP + LLM pipelines that turn clinical documents into explainable summaries — in production, handling hundreds of patient interactions a day.",
+  },
+  {
+    period: "Jul 2023 — Jun 2025",
+    place: "Bengaluru, India",
+    title: "Software Engineer I, AI/ML · Karbon Card",
+    description:
+      "Delivered aiaccountant.com and built scalable ETL on Python, SQL and AWS. Automated mission-critical Forex workflows with rule-based and ML systems — a ₹2.9 Cr GTV lift and ₹2L+ saved in API costs.",
+  },
+];
+
+const toolkit: { title: string; content: ReactNode }[] = [
+  {
+    title: "AI / LLM",
+    content:
+      "RAG · Graph-RAG · hybrid retrieval & reranking · multi-agent orchestration · tool-calling workflows · prompt engineering · MCP tools · Langchain / Langgraph / Langsmith · Hugging Face · Pinecone · ChromaDB · Neo4j · MLflow",
+  },
+  {
+    title: "Engineering",
+    content:
+      "Python · FastAPI · Flask · Django · microservices · websockets · Docker · CI/CD · Pytest · SOLID & design patterns · AWS (Lambda, S3, RDS, EC2, ECS/ECR, Bedrock) · PostgreSQL · MongoDB · Redis · SQLAlchemy · ETL",
+  },
+  {
+    title: "ML & Data",
+    content:
+      "MLOps · supervised & unsupervised learning · time series · recommender systems · neural networks · statistics · document parsing & OCR · enterprise security and penetration testing",
+  },
+  {
+    title: "Education",
+    content: (
+      <>
+        MSc Computer Science, AI/ML — Wolff University × Scaler, UK, 2026
+        <br />
+        B.Tech Computer Science (Hons), Minor in Finance — Lovely Professional
+        University, 2023
+      </>
+    ),
+  },
+];
+
+function WindowChrome({ children }: { children: ReactNode }) {
+  return (
+    <div style={{ width: "100%", height: "100%", background: "#f4f5f7", display: "flex", flexDirection: "column" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 6, padding: "10px 14px", borderBottom: "1px solid #e4e6ea", flex: "none" }}>
+        <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#ff5f57" }} />
+        <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#febc2e" }} />
+        <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#28c840" }} />
+      </div>
+      <div style={{ flex: 1, display: "flex", minHeight: 0 }}>{children}</div>
+    </div>
+  );
+}
+
+function ReportShot() {
+  const chapters: { label: string; state: "done" | "active" | "pending" }[] = [
+    { label: "1. Executive Summary", state: "done" },
+    { label: "2. Risk Assessment", state: "done" },
+    { label: "3. Controls Testing", state: "active" },
+    { label: "4. Findings", state: "pending" },
+  ];
+  return (
+    <WindowChrome>
+      <div style={{ width: 112, borderRight: "1px solid #e4e6ea", padding: "12px 10px", display: "flex", flexDirection: "column", gap: 9, flex: "none" }}>
+        {chapters.map((c) => (
+          <div key={c.label} style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 9, color: c.state === "pending" ? "#a7adb8" : "#2b2f38", fontWeight: c.state === "active" ? 700 : 500 }}>
+            <span style={{ width: 12, height: 12, borderRadius: "50%", flex: "none", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 8, lineHeight: 1, background: c.state === "done" ? "#1fae63" : c.state === "active" ? "#2563eb" : "#e4e6ea", color: c.state === "pending" ? "#a7adb8" : "#fff" }}>
+              {c.state === "done" ? "✓" : c.state === "active" ? "…" : ""}
+            </span>
+            {c.label}
+          </div>
+        ))}
+      </div>
+      <div style={{ flex: 1, padding: "13px 16px", display: "flex", flexDirection: "column", gap: 7 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 2 }}>
+          <span style={{ fontSize: 11, fontWeight: 700, color: "#1c1f26" }}>Controls Testing</span>
+          <span style={{ fontSize: 7.5, padding: "2px 6px", borderRadius: 4, background: "#e6f4ea", color: "#1fae63", fontWeight: 700 }}>Chapter validated</span>
+        </div>
+        {[100, 92, 96, 60].map((w, i) => (
+          <div key={i} style={{ height: 6, borderRadius: 3, width: `${w}%`, background: "#e4e6ea" }} />
+        ))}
+        <div style={{ margin: "4px 0", padding: 8, borderLeft: "3px solid #2563eb", background: "#eef3fd", display: "flex", flexDirection: "column", gap: 5 }}>
+          {[100, 88, 70].map((w, i) => (
+            <div key={i} style={{ height: 5, borderRadius: 3, width: `${w}%`, background: "#c7d9f5" }} />
+          ))}
+        </div>
+        {[95, 80, 90, 55].map((w, i) => (
+          <div key={i} style={{ height: 6, borderRadius: 3, width: `${w}%`, background: "#e4e6ea" }} />
+        ))}
+      </div>
+    </WindowChrome>
+  );
+}
+
+function ChatShot() {
+  const bars = [40, 65, 52, 78, 60, 88, 74];
+  return (
+    <WindowChrome>
+      <div style={{ flex: 1, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 10, background: "#fff" }}>
+        <div style={{ alignSelf: "flex-end", maxWidth: "78%", background: "#0d9488", color: "#fff", fontSize: 9.5, lineHeight: 1.4, padding: "8px 10px", borderRadius: "10px 10px 2px 10px" }}>
+          How is Q3 revenue trending vs forecast by region?
+        </div>
+        <div style={{ alignSelf: "flex-start", maxWidth: "88%", background: "#eef5f4", color: "#1c1f26", fontSize: 9.5, lineHeight: 1.4, padding: "10px 12px", borderRadius: "10px 10px 10px 2px", display: "flex", flexDirection: "column", gap: 8 }}>
+          <span>EU is outperforming forecast by 12% — here&apos;s the breakdown:</span>
+          <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 52 }}>
+            {bars.map((h, i) => (
+              <div key={i} style={{ width: 10, height: `${h}%`, borderRadius: 2, background: i === 5 ? "#0d9488" : "#bfe6e1" }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </WindowChrome>
+  );
+}
+
+function DashboardShot() {
+  const vitals = [
+    { label: "Heart rate", value: "72 bpm" },
+    { label: "Blood pressure", value: "118/76" },
+    { label: "Glucose", value: "96 mg/dL" },
+  ];
+  const patients = ["A. Mehta", "R. Iyer", "S. Naik"];
+  return (
+    <WindowChrome>
+      <div style={{ width: 90, borderRight: "1px solid #e4e6ea", padding: "12px 8px", display: "flex", flexDirection: "column", gap: 8, flex: "none" }}>
+        {patients.map((name, i) => (
+          <div key={name} style={{ display: "flex", alignItems: "center", gap: 6, padding: "4px 6px", borderRadius: 6, background: i === 0 ? "#f1eafd" : "transparent" }}>
+            <span style={{ width: 16, height: 16, borderRadius: "50%", background: i === 0 ? "#7c3aed" : "#d8dbe2", color: "#fff", fontSize: 7, display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>{name[0]}</span>
+            <span style={{ fontSize: 8, color: i === 0 ? "#1c1f26" : "#9096a1", fontWeight: i === 0 ? 700 : 500 }}>{name}</span>
+          </div>
+        ))}
+      </div>
+      <div style={{ flex: 1, padding: "12px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
+        <span style={{ fontSize: 10, fontWeight: 700, color: "#1c1f26" }}>Anjali Mehta · 58</span>
+        <div style={{ display: "flex", gap: 6 }}>
+          {vitals.map((v) => (
+            <div key={v.label} style={{ flex: 1, padding: "6px 8px", borderRadius: 6, background: "#f8f6fd", border: "1px solid #ece7fa" }}>
+              <div style={{ fontSize: 6.5, color: "#9096a1" }}>{v.label}</div>
+              <div style={{ fontSize: 9, fontWeight: 700, color: "#1c1f26" }}>{v.value}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: 2, padding: "8px 10px", borderRadius: 6, background: "#7c3aed", color: "#fff" }}>
+          <div style={{ fontSize: 7, letterSpacing: ".08em", textTransform: "uppercase", opacity: 0.85, marginBottom: 4 }}>AI summary</div>
+          <div style={{ fontSize: 8.5, lineHeight: 1.5 }}>Vitals stable this week. Sodium intake trending high — diet plan adjusted, low-salt recipes added.</div>
+        </div>
+      </div>
+    </WindowChrome>
+  );
+}
+
+const tagStyle: CSSProperties = {
+  padding: "7px 12px",
+  border: "1px solid var(--lineStrong)",
+  font: `400 12px/1 ${JM}`,
+  color: "var(--textBody)",
+};
+
+const shotCardStyle: CSSProperties = {
+  aspectRatio: "4/3",
+  background: "var(--bgLight)",
+  border: "1px solid var(--line)",
+  overflow: "hidden",
+  clipPath:
+    "polygon(0 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%)",
+};
+
+export default function Home() {
+  const [p, setP] = useState(0);
+  const [open, setOpen] = useState(0);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setP((prev) => {
+        const next = Math.min(1, window.scrollY / runway());
+        return Math.abs(next - prev) > 0.004 ? next : prev;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
+        }),
+      { rootMargin: "0px 0px -12% 0px", threshold: 0.12 },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el, i) => {
+      (el as HTMLElement).style.transitionDelay = `${(i % 3) * 90}ms`;
+      io.observe(el);
+    });
+
+    // auto-play the intro (Hi there. -> name -> site) until the user interacts
+    let cancelled = false;
+    let autoTimer: ReturnType<typeof setTimeout>;
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    const stop = () => {
+      cancelled = true;
+      events.forEach((e) => window.removeEventListener(e, stop));
+      clearTimeout(autoTimer);
+    };
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      events.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+
+      const glide = (target: number, dur: number) =>
+        new Promise<void>((resolve) => {
+          const start = window.scrollY;
+          const t0 = performance.now();
+          const prevBehavior = document.documentElement.style.scrollBehavior;
+          document.documentElement.style.scrollBehavior = "auto";
+          const step = (now: number) => {
+            if (cancelled) {
+              document.documentElement.style.scrollBehavior = prevBehavior;
+              return resolve();
+            }
+            const t = Math.min(1, (now - t0) / dur);
+            const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+            window.scrollTo(0, start + (target - start) * eased);
+            if (t < 1) requestAnimationFrame(step);
+            else {
+              document.documentElement.style.scrollBehavior = prevBehavior;
+              resolve();
+            }
+          };
+          requestAnimationFrame(step);
+        });
+      const wait = (ms: number) =>
+        new Promise<void>((resolve) => {
+          autoTimer = setTimeout(resolve, ms);
+        });
+
+      (async () => {
+        await wait(3000);
+        if (cancelled || window.scrollY > 8) return stop();
+        await glide(runway() * 0.55, 1100);
+        if (cancelled) return;
+        await wait(1000);
+        if (cancelled) return;
+        await glide(runway(), 1300);
+        stop();
+      })();
+    }
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      stop();
+      io.disconnect();
+    };
+  }, []);
+
+  const greetOut = seg(p, 0.14, 0.32);
+  const nameIn = seg(p, 0.34, 0.52);
+  const nameOut = seg(p, 0.72, 0.88);
+  const lift = seg(p, 0.86, 1);
+  const cueOpacity = Math.max(0, 1 - seg(p, 0.58, 0.74));
+  const siteOpacity = lift;
+
+  const curtainStyle: CSSProperties = {
+    position: "fixed",
+    inset: 0,
+    zIndex: 60,
+    overflow: "hidden",
+    opacity: 1 - lift,
+    transform: `scale(${1 - lift * 0.04})`,
+    pointerEvents: p >= 1 ? "none" : "auto",
+    visibility: p >= 1 ? "hidden" : "visible",
+    willChange: "opacity,transform",
+  };
+  const greetStyle: CSSProperties = {
+    position: "absolute",
+    opacity: 1 - greetOut,
+    transform: `translateY(${-greetOut * 40}px)`,
+    filter: greetOut > 0 ? `blur(${greetOut * 8}px)` : "none",
+  };
+  const nameStyle: CSSProperties = {
+    opacity: nameIn * (1 - nameOut),
+    transform: `translateY(${(1 - nameIn) * 44 - nameOut * 30}px)`,
+    filter: nameOut > 0 ? `blur(${nameOut * 6}px)` : "none",
+    willChange: "transform,opacity",
+  };
+
+  return (
+    <div style={{ minHeight: "100vh", position: "relative", overflowX: "hidden" }}>
+      {/* curtain / intro */}
+      <div style={curtainStyle}>
+        <div style={{ position: "absolute", inset: 0, background: "var(--bg)" }} />
+        <div
+          style={{
+            position: "absolute",
+            inset: "-15%",
+            pointerEvents: "none",
+            filter: "blur(120px)",
+            opacity: 0.55,
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              left: "20%",
+              top: "14%",
+              width: "46vw",
+              height: "46vw",
+              borderRadius: "50%",
+              background:
+                "radial-gradient(circle at 45% 45%,var(--accent),transparent 68%)",
+              animation: "blobA 24s var(--ease) infinite",
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              right: "10%",
+              bottom: "8%",
+              width: "32vw",
+              height: "32vw",
+              borderRadius: "50%",
+              background:
+                "radial-gradient(circle at 55% 45%,oklch(60% 0.14 262),transparent 66%)",
+              animation: "blobB 30s var(--ease) infinite",
+            }}
+          />
+        </div>
+        <div
+          style={{
+            position: "relative",
+            zIndex: 1,
+            height: "100%",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            padding: "0 clamp(20px,6vw,80px)",
+          }}
+        >
+          <div style={greetStyle}>
+            <p
+              style={{
+                margin: 0,
+                font: `700 clamp(38px,7vw,92px)/1.05 ${SG}`,
+                letterSpacing: "-.03em",
+              }}
+            >
+              Hi there.
+            </p>
+          </div>
+          <div style={nameStyle}>
+            <p
+              style={{
+                margin: "0 0 clamp(10px,1.4vw,18px)",
+                font: `500 clamp(16px,2vw,28px)/1 ${SG}`,
+                letterSpacing: ".02em",
+                color: "var(--textLight)",
+              }}
+            >
+              I&apos;m
+            </p>
+            <h1
+              style={{
+                margin: 0,
+                font: `700 clamp(30px,7.4vw,116px)/1.02 ${SG}`,
+                letterSpacing: "-.04em",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Indraneel Dutta
+            </h1>
+          </div>
+        </div>
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: "clamp(28px,6vh,64px)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 10,
+            opacity: cueOpacity,
+          }}
+        >
+          <span
+            style={{
+              display: "inline-block",
+              width: 18,
+              height: 28,
+              border: "1px solid var(--lineStrong)",
+              borderRadius: 10,
+            }}
+          />
+          <p
+            style={{
+              margin: 0,
+              font: `400 12px/1 ${JM}`,
+              letterSpacing: ".24em",
+              textTransform: "uppercase",
+              color: "var(--textLight)",
+              animation: "cue 2.4s var(--ease) infinite",
+            }}
+          >
+            Scroll
+          </p>
+        </div>
+      </div>
+
+      {/* nav */}
+      <nav
+        style={{
+          opacity: siteOpacity,
+          position: "fixed",
+          left: 0,
+          top: 0,
+          bottom: 0,
+          width: 76,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "28px 0 32px",
+          zIndex: 20,
+          background: "linear-gradient(90deg,var(--bg) 60%,transparent)",
+        }}
+      >
+        <a
+          href="#top"
+          style={{ display: "flex", alignItems: "flex-end", gap: 3 }}
+        >
+          <span style={{ font: `700 21px/1 ${SG}`, color: "var(--text)", letterSpacing: "-.035em" }}>id</span>
+          <span style={{ width: 6, height: 6, background: "var(--accentText)", marginBottom: 2 }} />
+        </a>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
+          {[
+            { href: "#projects", label: "Projects" },
+            { href: "#experience", label: "Experience" },
+            { href: "#contact", label: "Contact" },
+          ].map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="nav-link"
+              style={{
+                font: `500 12px/1 ${JM}`,
+                letterSpacing: ".28em",
+                textTransform: "uppercase",
+                padding: "4px 0",
+                borderBottom: "3px solid transparent",
+                writingMode: "vertical-lr",
+                transform: "rotate(180deg)",
+              }}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+        <div style={{ width: 1, height: 72, background: "linear-gradient(var(--accent),transparent)" }} />
+      </nav>
+
+      <main id="top" style={{ opacity: siteOpacity, marginLeft: 76, padding: "0 clamp(16px,4vw,64px)" }}>
+        <div aria-hidden="true" style={{ height: "160vh" }} />
+
+        {/* hero */}
+        <section style={{ position: "relative", maxWidth: 1096, margin: "0 auto", padding: "clamp(32px,6vh,64px) 0 0" }}>
+          <div
+            style={{
+              position: "absolute",
+              inset: "-10% -30% 0 -20%",
+              zIndex: 0,
+              pointerEvents: "none",
+              filter: "blur(90px)",
+              opacity: 0.55,
+            }}
+          >
+            <div
+              style={{
+                position: "absolute",
+                left: "8%",
+                top: "6%",
+                width: "46vw",
+                height: "46vw",
+                borderRadius: "50%",
+                background: "radial-gradient(circle at 40% 40%,var(--accent),transparent 68%)",
+                animation: "blobA 22s var(--ease) infinite",
+              }}
+            />
+            <div
+              style={{
+                position: "absolute",
+                right: "4%",
+                top: "26%",
+                width: "34vw",
+                height: "34vw",
+                borderRadius: "50%",
+                background: "radial-gradient(circle at 60% 40%,oklch(60% 0.14 262),transparent 66%)",
+                animation: "blobB 28s var(--ease) infinite",
+              }}
+            />
+          </div>
+          <div data-reveal style={{ position: "relative", zIndex: 1 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "clamp(12px,1.6vw,20px)", margin: "0 0 clamp(16px,2.4vw,32px)", flexWrap: "wrap" }}>
+              <span style={{ width: "clamp(28px,4vw,56px)", height: 3, background: "var(--accentText)" }} />
+              <p style={{ margin: 0, font: `500 clamp(15px,1.7vw,22px)/1.2 ${JM}`, letterSpacing: ".22em", textTransform: "uppercase", color: "var(--accentText)" }}>
+                AI Engineer
+              </p>
+              <p style={{ margin: 0, font: `500 clamp(13px,1.3vw,17px)/1.2 ${JM}`, letterSpacing: ".22em", textTransform: "uppercase", color: "var(--textLight)" }}>
+                RAG · LLMs · Agentic systems
+              </p>
+            </div>
+            <h1 style={{ margin: 0, font: `700 clamp(42px,8.6vw,124px)/1.02 ${SG}`, letterSpacing: "-.035em", maxWidth: "16ch", textWrap: "balance" }}>
+              I build AI systems that replace<span style={{ color: "var(--accentText)" }}> analyst teams</span>
+            </h1>
+            <p style={{ margin: "clamp(24px,3vw,40px) 0 0", maxWidth: "56ch", font: `400 clamp(16px,1.3vw,19px)/1.6 ${SG}`, color: "var(--textBody)" }}>
+              4+ years shipping production RAG, LLM and agentic systems — turning 4,000-page audits, biopharma research and financial operations into work software does on its own.
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: "clamp(28px,3.4vw,48px)" }}>
+              <a
+                href="#projects"
+                className="btn"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "16px 26px",
+                  background: "var(--accentFill)",
+                  color: "var(--onAccent)",
+                  font: `500 15px/1 ${SG}`,
+                  clipPath: "polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)",
+                }}
+              >
+                View projects →
+              </a>
+              <a
+                href="mailto:meneel2000@outlook.com"
+                className="btn"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 10,
+                  padding: "16px 26px",
+                  border: "2px solid var(--lineStrong)",
+                  color: "var(--text)",
+                  font: `500 15px/1 ${SG}`,
+                  clipPath: "polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)",
+                }}
+              >
+                Get in touch
+              </a>
+            </div>
+          </div>
+          <div
+            data-reveal
+            style={{
+              position: "relative",
+              zIndex: 1,
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))",
+              gap: "clamp(16px,2vw,32px)",
+              marginTop: "clamp(48px,6vw,96px)",
+              paddingTop: 32,
+              borderTop: "1px solid var(--line)",
+            }}
+          >
+            {stats.map((s) => (
+              <div key={s.label}>
+                <p style={{ margin: 0, font: `700 clamp(28px,3vw,40px)/1 ${SG}`, color: "var(--accentText)" }}>{s.value}</p>
+                <p style={{ margin: "8px 0 0", font: `400 13px/1.5 ${JM}`, color: "var(--textLight)" }}>{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* projects */}
+        <section id="projects" style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(64px,10vw,128px) 0 0", scrollMarginTop: 40 }}>
+          <p data-reveal style={{ margin: "0 0 clamp(32px,4vw,64px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
+            01 — Selected work
+          </p>
+
+          {projects.map((project, i) => {
+            const textFirst = i % 2 === 0;
+            const text = (
+              <div key={`${project.n}-text`}>
+                <p style={{ margin: "0 0 20px", font: `700 clamp(40px,5vw,64px)/1 ${JM}`, color: "var(--ghost)" }}>{project.n}</p>
+                <h2 style={{ margin: "0 0 20px", font: `700 clamp(28px,3.4vw,48px)/1.1 ${SG}`, letterSpacing: "-.025em", maxWidth: "22ch" }}>{project.title}</h2>
+                <p style={{ margin: "0 0 12px", font: `500 13px/1 ${JM}`, color: "var(--accentText)" }}>{project.org}</p>
+                <p style={{ margin: "0 0 24px", maxWidth: "52ch", font: `400 17px/1.6 ${SG}`, color: "var(--textBody)" }}>{project.description}</p>
+                <p style={{ margin: "0 0 24px", font: `400 15px/1.6 ${SG}`, color: "var(--textLight)" }}>{project.note}</p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                  {project.tags.map((tag) => (
+                    <span key={tag} style={tagStyle}>{tag}</span>
+                  ))}
+                </div>
+              </div>
+            );
+            const shot = (
+              <div key={`${project.n}-shot`} className="shot-card" style={shotCardStyle} role="img" aria-label={project.shot}>
+                {project.visual === "image" ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={project.image} alt={project.shot} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                ) : project.visual === "report" ? (
+                  <ReportShot />
+                ) : project.visual === "chat" ? (
+                  <ChatShot />
+                ) : (
+                  <DashboardShot />
+                )}
+              </div>
+            );
+            return (
+              <div
+                key={project.n}
+                data-reveal
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))",
+                  gap: "clamp(32px,5vw,80px)",
+                  alignItems: "center",
+                  paddingBottom: i === projects.length - 1 ? "clamp(32px,4vw,64px)" : "clamp(64px,9vw,128px)",
+                }}
+              >
+                {textFirst ? [text, shot] : [shot, text]}
+              </div>
+            );
+          })}
+        </section>
+
+        {/* experience */}
+        <section id="experience" style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(48px,7vw,96px) 0 0", scrollMarginTop: 40 }}>
+          <p data-reveal style={{ margin: "0 0 clamp(32px,4vw,64px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
+            02 — Experience
+          </p>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            {experience.map((role, i) => (
+              <div
+                key={role.title}
+                data-reveal
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "minmax(180px,1fr) 2.2fr",
+                  gap: "clamp(20px,3vw,48px)",
+                  padding: "clamp(24px,3vw,40px) 0",
+                  borderTop: "1px solid var(--line)",
+                  borderBottom: i === experience.length - 1 ? "1px solid var(--line)" : undefined,
+                }}
+              >
+                <div>
+                  <p style={{ margin: 0, font: `500 13px/1.5 ${JM}`, color: "var(--accentText)" }}>{role.period}</p>
+                  <p style={{ margin: "8px 0 0", font: `400 14px/1.5 ${JM}`, color: "var(--textLight)" }}>{role.place}</p>
+                </div>
+                <div>
+                  <h3 style={{ margin: 0, font: `700 clamp(22px,2.2vw,30px)/1.15 ${SG}`, letterSpacing: "-.02em" }}>{role.title}</h3>
+                  <p style={{ margin: "14px 0 0", maxWidth: "60ch", font: `400 16px/1.6 ${SG}`, color: "var(--textBody)" }}>{role.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* toolkit */}
+        <section style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(48px,7vw,96px) 0 0" }}>
+          <p data-reveal style={{ margin: "0 0 clamp(32px,4vw,64px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
+            03 — Toolkit
+          </p>
+          <div data-reveal style={{ display: "flex", flexDirection: "column", maxWidth: 900 }}>
+            {toolkit.map((item, i) => (
+              <div
+                key={item.title}
+                style={{
+                  borderTop: "1px solid var(--line)",
+                  borderBottom: i === toolkit.length - 1 ? "1px solid var(--line)" : undefined,
+                }}
+              >
+                <div
+                  onClick={() => setOpen((cur) => (cur === i ? -1 : i))}
+                  className="toolkit-row"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 24,
+                    padding: "clamp(20px,2.4vw,28px) 0",
+                    cursor: "pointer",
+                  }}
+                >
+                  <h4 style={{ margin: 0, font: `700 clamp(20px,2.2vw,28px)/1.2 ${SG}`, letterSpacing: "-.02em" }}>{item.title}</h4>
+                  <span
+                    style={{
+                      flex: "none",
+                      width: 34,
+                      height: 34,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      border: "1px solid var(--lineStrong)",
+                      font: `400 18px/1 ${SG}`,
+                      color: "var(--accentText)",
+                    }}
+                  >
+                    {open === i ? "–" : "+"}
+                  </span>
+                </div>
+                {open === i && (
+                  <p style={{ margin: 0, padding: "0 0 clamp(24px,3vw,32px)", maxWidth: "62ch", font: `400 16px/1.9 ${SG}`, color: "var(--textBody)" }}>
+                    {item.content}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* contact */}
+        <section id="contact" style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(64px,10vw,128px) 0 clamp(48px,6vw,96px)", scrollMarginTop: 40 }}>
+          <p data-reveal style={{ margin: "0 0 clamp(24px,3vw,40px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
+            04 — Contact
+          </p>
+          <h2 data-reveal style={{ margin: 0, font: `700 clamp(34px,6vw,84px)/1.05 ${SG}`, letterSpacing: "-.03em", maxWidth: "18ch" }}>
+            Building something ambitious with AI?
+          </h2>
+          <div data-reveal style={{ display: "flex", flexWrap: "wrap", gap: "clamp(16px,3vw,48px)", alignItems: "center", marginTop: "clamp(32px,4vw,56px)" }}>
+            <a
+              href="mailto:meneel2000@outlook.com"
+              className="btn"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                padding: "18px 30px",
+                background: "var(--accentFill)",
+                color: "var(--onAccent)",
+                font: `500 16px/1 ${SG}`,
+                clipPath: "polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)",
+              }}
+            >
+              meneel2000@outlook.com
+            </a>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 24, font: `400 15px/1 ${JM}` }}>
+              <a href="https://www.linkedin.com/in/meneel/" target="_blank" rel="noopener" style={{ color: "var(--text)", borderBottom: "2px solid var(--accentText)", paddingBottom: 4 }}>
+                LinkedIn
+              </a>
+              <a href="https://www.datascienceportfol.io/meneel" target="_blank" rel="noopener" style={{ color: "var(--text)", borderBottom: "2px solid var(--accentText)", paddingBottom: 4 }}>
+                Portfolio
+              </a>
+              <a href="tel:+919878642191" style={{ color: "var(--textLight)" }}>
+                +91 98786 42191
+              </a>
+            </div>
+          </div>
+          <p style={{ margin: "clamp(48px,7vw,96px) 0 0", paddingTop: 24, borderTop: "1px solid var(--line)", font: `400 13px/1.6 ${JM}`, color: "var(--textLight)" }}>
+            Indraneel Dutta · AI Engineer · India — open to remote AI/ML engineering roles
+          </p>
+        </section>
+      </main>
+    </div>
+  );
+}
