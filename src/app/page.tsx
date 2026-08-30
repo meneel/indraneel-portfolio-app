@@ -119,6 +119,23 @@ const experience = [
   },
 ];
 
+const education = [
+  {
+    period: "2023 — 2026",
+    place: "Distance",
+    title: "MSc Computer Science, AI & Machine Learning · Woolf",
+    description:
+      "Specialising in Data Science & Analytics — deep learning, computer vision, distributed training, and the unglamorous but critical work of productionising ML systems. Completed alongside full-time work.",
+  },
+  {
+    period: "2019 — 2023",
+    place: "India",
+    title: "B.Tech Computer Science (Hons), Minor in Finance · Lovely Professional University",
+    description:
+      "Computer science and engineering foundations, with a finance minor that later shaped the fintech and financial-automation work at Karbon Card.",
+  },
+];
+
 const toolkit: { title: string; content: ReactNode }[] = [
   {
     title: "AI / LLM",
@@ -134,17 +151,6 @@ const toolkit: { title: string; content: ReactNode }[] = [
     title: "ML & Data",
     content:
       "MLOps · computer vision · supervised & unsupervised learning · time series · recommender systems · neural networks · statistics · document parsing & OCR · enterprise security and penetration testing",
-  },
-  {
-    title: "Education",
-    content: (
-      <>
-        MSc Computer Science, AI/ML — Woolf, 2023–2026
-        <br />
-        B.Tech Computer Science (Hons), Minor in Finance — Lovely Professional
-        University, 2023
-      </>
-    ),
   },
 ];
 
@@ -501,7 +507,7 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const sections = ["projects", "experience", "contact"]
+    const sections = ["projects", "experience", "education", "contact"]
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
     const spy = new IntersectionObserver(
@@ -614,7 +620,7 @@ export default function Home() {
     overflow: "hidden",
     opacity: 1 - lift,
     transform: `scale(${1 - lift * 0.04})`,
-    pointerEvents: p >= 1 ? "none" : "auto",
+    pointerEvents: lift > 0.5 ? "none" : "auto",
     visibility: p >= 1 ? "hidden" : "visible",
     willChange: "opacity,transform",
   };
@@ -796,6 +802,7 @@ export default function Home() {
           {[
             { href: "#projects", label: "Projects" },
             { href: "#experience", label: "Experience" },
+            { href: "#education", label: "Education" },
             { href: "#contact", label: "Contact" },
           ].map((link) => (
             <a
@@ -1024,10 +1031,42 @@ export default function Home() {
           </div>
         </section>
 
+        {/* education */}
+        <section id="education" style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(48px,7vw,96px) 0 0", scrollMarginTop: 40 }}>
+          <p data-reveal style={{ margin: "0 0 clamp(32px,4vw,64px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
+            03 — Education
+          </p>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            {education.map((role, i) => (
+              <div
+                key={role.title}
+                data-reveal
+                className="exp-row"
+                style={{
+                  display: "grid",
+                  gap: "clamp(20px,3vw,48px)",
+                  padding: "clamp(24px,3vw,40px) 0",
+                  borderTop: "1px solid var(--line)",
+                  borderBottom: i === education.length - 1 ? "1px solid var(--line)" : undefined,
+                }}
+              >
+                <div>
+                  <p style={{ margin: 0, font: `500 13px/1.5 ${JM}`, color: "var(--accentText)" }}>{role.period}</p>
+                  <p style={{ margin: "8px 0 0", font: `400 14px/1.5 ${JM}`, color: "var(--textLight)" }}>{role.place}</p>
+                </div>
+                <div>
+                  <h3 style={{ margin: 0, font: `700 clamp(22px,2.2vw,30px)/1.15 ${SG}`, letterSpacing: "-.02em" }}>{role.title}</h3>
+                  <p style={{ margin: "14px 0 0", maxWidth: "60ch", font: `400 16px/1.6 ${SG}`, color: "var(--textBody)" }}>{role.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* toolkit */}
         <section style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(48px,7vw,96px) 0 0" }}>
           <p data-reveal style={{ margin: "0 0 clamp(32px,4vw,64px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
-            03 — Toolkit
+            04 — Toolkit
           </p>
           <div data-reveal style={{ display: "flex", flexDirection: "column", maxWidth: 900 }}>
             {toolkit.map((item, i) => (
@@ -1088,7 +1127,7 @@ export default function Home() {
         {/* contact */}
         <section id="contact" style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(64px,10vw,128px) 0 clamp(48px,6vw,96px)", scrollMarginTop: 40 }}>
           <p data-reveal style={{ margin: "0 0 clamp(24px,3vw,40px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
-            04 — Contact
+            05 — Contact
           </p>
           <h2 data-reveal style={{ margin: 0, font: `700 clamp(34px,6vw,84px)/1.05 ${SG}`, letterSpacing: "-.03em", maxWidth: "18ch" }}>
             Building something ambitious with AI?
