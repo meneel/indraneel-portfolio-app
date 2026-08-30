@@ -15,8 +15,37 @@
   --onAccent: var(--bg);
 }
 
+[data-theme="light"] {
+  --bg: oklch(97.5% 0.004 95);
+  --bgLight: oklch(92.5% 0.006 95);
+  --accent: oklch(58% 0.16 202.24);
+  --text: oklch(16% 0 0);
+  --textBody: rgba(10, 10, 10, 0.78);
+  --textLight: rgba(10, 10, 10, 0.55);
+  --line: rgba(10, 10, 10, 0.12);
+  --lineStrong: rgba(10, 10, 10, 0.24);
+  --ghost: rgba(10, 10, 10, 0.12);
+  --stripe: rgba(10, 10, 10, 0.05);
+  --onAccent: #fff;
+}
+
 * {
   box-sizing: border-box;
+}
+
+/* theme switch: fade every color-bearing property, not just body.
+   More specific rules below (e.g. .btn, .shot-card) extend this list
+   rather than override it, so hover transitions keep working too. */
+*,
+*::before,
+*::after {
+  transition:
+    background-color 0.6s var(--ease),
+    border-color 0.6s var(--ease),
+    color 0.6s var(--ease),
+    fill 0.6s var(--ease),
+    stroke 0.6s var(--ease),
+    opacity 0.6s var(--ease);
 }
 
 html {
@@ -124,6 +153,34 @@ a:hover {
   }
 }
 
+/* responsive layout */
+.site-nav {
+  width: 76px;
+}
+.site-main {
+  margin-left: 76px;
+}
+.exp-row {
+  grid-template-columns: minmax(180px, 1fr) 2.2fr;
+}
+
+@media (max-width: 640px) {
+  .site-nav {
+    width: 48px;
+  }
+  .site-main {
+    margin-left: 48px;
+  }
+  .site-nav .nav-link {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+  }
+  .exp-row {
+    grid-template-columns: 1fr;
+    gap: 8px !important;
+  }
+}
+
 /* interactive states (replace design-tool `style-hover`) */
 .nav-link {
   color: var(--textLight);
@@ -134,8 +191,20 @@ a:hover {
   opacity: 1;
 }
 
+.theme-toggle {
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.theme-toggle:hover {
+  border-color: var(--accentText);
+  color: var(--text);
+}
+
 .btn {
-  transition: transform 0.3s var(--ease);
+  transition:
+    transform 0.3s var(--ease),
+    background-color 0.6s var(--ease),
+    border-color 0.6s var(--ease),
+    color 0.6s var(--ease);
 }
 .btn:hover {
   transform: scale(1.05);
@@ -145,7 +214,8 @@ a:hover {
 .shot-card {
   transition:
     transform 0.4s var(--ease),
-    border-color 0.4s var(--ease);
+    border-color 0.4s var(--ease),
+    background-color 0.6s var(--ease);
 }
 .shot-card:hover {
   transform: translateY(-8px);

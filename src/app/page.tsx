@@ -59,7 +59,7 @@ const projects = [
   },
   {
     n: "03",
-    title: "Care-Easy — Doctor's AI Companion",
+    title: "Care-Easy — Doctor’s AI Companion",
     org: "Anervea.AI · 2025",
     description:
       "Backend for a doctor-facing platform that watches patients in real time and writes its own reports — personalised diet plans, plain-language summaries, progress dashboards. NLP and LLM pipelines turn prescriptions, diagnostics and clinical notes into explanations patients can actually follow.",
@@ -103,6 +103,20 @@ const experience = [
     description:
       "Delivered aiaccountant.com and built scalable ETL on Python, SQL and AWS. Automated mission-critical Forex workflows with rule-based and ML systems — a ₹2.9 Cr GTV lift and ₹2L+ saved in API costs.",
   },
+  {
+    period: "Jun 2022 — Jun 2023",
+    place: "Bengaluru, India",
+    title: "Data Scientist Intern · Karbon Card",
+    description:
+      "Cut my teeth on the same ETL and analytics stack that later became aiaccountant.com — data pipelines, e-commerce integrations and early ML experiments that earned a full-time offer.",
+  },
+  {
+    period: "Jan 2021 — Jun 2022",
+    place: "Kolkata, India",
+    title: "Software Developer Intern · Inspirigence Works",
+    description:
+      "First engineering role, shipping production software alongside a computer science degree — before moving into applied ML and AI.",
+  },
 ];
 
 const toolkit: { title: string; content: ReactNode }[] = [
@@ -119,13 +133,13 @@ const toolkit: { title: string; content: ReactNode }[] = [
   {
     title: "ML & Data",
     content:
-      "MLOps · supervised & unsupervised learning · time series · recommender systems · neural networks · statistics · document parsing & OCR · enterprise security and penetration testing",
+      "MLOps · computer vision · supervised & unsupervised learning · time series · recommender systems · neural networks · statistics · document parsing & OCR · enterprise security and penetration testing",
   },
   {
     title: "Education",
     content: (
       <>
-        MSc Computer Science, AI/ML — Wolff University × Scaler, UK, 2026
+        MSc Computer Science, AI/ML — Woolf, 2023–2026
         <br />
         B.Tech Computer Science (Hons), Minor in Finance — Lovely Professional
         University, 2023
@@ -328,9 +342,73 @@ const shotCardStyle: CSSProperties = {
     "polygon(0 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%)",
 };
 
-export default function Home() {
-  const [p, setP] = useState(0);
-  const [open, setOpen] = useState(0);
+// isolated so its per-frame mouse tracking doesn't re-render the rest of the page
+function ParallaxBlobs() {
+  const [mouse, setMouse] = useState({ x: 0, y: 0 });
+  const latest = useRef({ x: 0, y: 0 });
+  const raf = useRef(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const onMove = (e: MouseEvent) => {
+      latest.current = { x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5 };
+      if (!raf.current) {
+        raf.current = requestAnimationFrame(() => {
+          setMouse(latest.current);
+          raf.current = 0;
+        });
+      }
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      if (raf.current) cancelAnimationFrame(raf.current);
+    };
+  }, []);
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        inset: "-10% -30% 0 -20%",
+        zIndex: 0,
+        pointerEvents: "none",
+        filter: "blur(90px)",
+        opacity: 0.55,
+        transform: `translate3d(${mouse.x * 28}px,${mouse.y * 20}px,0)`,
+        transition: "transform 0.6s var(--ease)",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          left: "8%",
+          top: "6%",
+          width: "46vw",
+          height: "46vw",
+          borderRadius: "50%",
+          background: "radial-gradient(circle at 40% 40%,var(--accent),transparent 68%)",
+          animation: "blobA 22s var(--ease) infinite",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          right: "4%",
+          top: "26%",
+          width: "34vw",
+          height: "34vw",
+          borderRadius: "50%",
+          background: "radial-gradient(circle at 60% 40%,oklch(60% 0.14 262),transparent 66%)",
+          animation: "blobB 28s var(--ease) infinite",
+        }}
+      />
+    </div>
+  );
+}
+
+// isolated so its ~30ms-per-keystroke re-renders don't cascade into the whole page
+function TypedHeadline({ onCompensationChange }: { onCompensationChange: (h: number) => void }) {
   const [phraseIdx, setPhraseIdx] = useState(0);
   const [typed, setTyped] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -348,6 +426,10 @@ export default function Home() {
     const heights = Array.from(measureRef.current.children).map((c) => (c as HTMLElement).scrollHeight);
     setMaxTypedHeight(Math.max(...heights, 0));
   }, []);
+
+  useEffect(() => {
+    onCompensationChange(maxTypedHeight !== undefined ? Math.max(0, maxTypedHeight - (typedHeight ?? 0)) : 0);
+  }, [typedHeight, maxTypedHeight, onCompensationChange]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -370,6 +452,69 @@ export default function Home() {
     }, delay);
     return () => clearTimeout(t);
   }, [typed, deleting, phraseIdx]);
+
+  return (
+    <div style={{ position: "relative", margin: "clamp(6px,1vw,14px) 0 0" }}>
+      <div
+        ref={measureRef}
+        aria-hidden="true"
+        style={{ position: "absolute", inset: "0 0 auto 0", visibility: "hidden", pointerEvents: "none" }}
+      >
+        {headlineEndings.map((e) => (
+          <div key={e} style={{ font: `700 clamp(34px,8.6vw,116px)/1.02 ${SG}`, letterSpacing: "-.035em" }}>
+            {e}
+          </div>
+        ))}
+      </div>
+      <div style={{ height: typedHeight, overflow: "hidden", transition: "height 0.25s var(--ease)" }}>
+        <div ref={typedRef} style={{ font: `700 clamp(34px,8.6vw,116px)/1.02 ${SG}`, letterSpacing: "-.035em" }}>
+          <span style={{ color: "var(--accentText)" }}>{typed}</span>
+          <span className="caret" style={{ color: "var(--accentText)" }}>|</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Home() {
+  const [p, setP] = useState(0);
+  const [open, setOpen] = useState(0);
+  const [activeSection, setActiveSection] = useState("");
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [greeting, setGreeting] = useState("");
+  const [spacerHeight, setSpacerHeight] = useState(0);
+
+  useLayoutEffect(() => {
+    const current = document.documentElement.getAttribute("data-theme");
+    if (current === "light" || current === "dark") setTheme(current);
+    const hour = new Date().getHours();
+    setGreeting(hour < 12 ? "Good morning." : hour < 17 ? "Good afternoon." : "Good evening.");
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+  };
+
+  useEffect(() => {
+    const sections = ["projects", "experience", "contact"]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    sections.forEach((el) => spy.observe(el));
+    return () => spy.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -550,6 +695,17 @@ export default function Home() {
             >
               Hi there.
             </p>
+            <p
+              style={{
+                margin: "clamp(8px,1.2vw,14px) 0 0",
+                font: `500 clamp(16px,2vw,26px)/1 ${SG}`,
+                color: "var(--textLight)",
+                opacity: greeting ? 1 : 0,
+                transition: "opacity 0.4s var(--ease)",
+              }}
+            >
+              {greeting || " "}
+            </p>
           </div>
           <div style={nameStyle}>
             <p
@@ -613,13 +769,13 @@ export default function Home() {
 
       {/* nav */}
       <nav
+        className="site-nav"
         style={{
           opacity: siteOpacity,
           position: "fixed",
           left: 0,
           top: 0,
           bottom: 0,
-          width: 76,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -654,55 +810,54 @@ export default function Home() {
                 borderBottom: "3px solid transparent",
                 writingMode: "vertical-lr",
                 transform: "rotate(180deg)",
+                color: activeSection === link.href.slice(1) ? "var(--text)" : undefined,
+                borderBottomColor: activeSection === link.href.slice(1) ? "var(--accentText)" : undefined,
+                transition: "color 0.3s var(--ease), border-color 0.3s var(--ease)",
               }}
             >
               {link.label}
             </a>
           ))}
         </div>
-        <div style={{ width: 1, height: 72, background: "linear-gradient(var(--accent),transparent)" }} />
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="theme-toggle"
+            style={{
+              width: 34,
+              height: 34,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              border: "1px solid var(--lineStrong)",
+              background: "transparent",
+              color: "var(--accentText)",
+              cursor: "pointer",
+            }}
+          >
+            {theme === "dark" ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+                <circle cx="12" cy="12" r="4.5" />
+                <path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7" />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
+              </svg>
+            )}
+          </button>
+          <div style={{ width: 1, height: 48, background: "linear-gradient(var(--accent),transparent)" }} />
+        </div>
       </nav>
 
-      <main id="top" style={{ opacity: siteOpacity, marginLeft: 76, padding: "0 clamp(16px,4vw,64px)" }}>
+      <main id="top" className="site-main" style={{ opacity: siteOpacity, padding: "0 clamp(16px,4vw,64px)" }}>
         <div aria-hidden="true" style={{ height: "160vh" }} />
 
         {/* hero */}
         <section style={{ position: "relative", maxWidth: 1096, margin: "0 auto", padding: "clamp(32px,6vh,64px) 0 0" }}>
-          <div
-            style={{
-              position: "absolute",
-              inset: "-10% -30% 0 -20%",
-              zIndex: 0,
-              pointerEvents: "none",
-              filter: "blur(90px)",
-              opacity: 0.55,
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                left: "8%",
-                top: "6%",
-                width: "46vw",
-                height: "46vw",
-                borderRadius: "50%",
-                background: "radial-gradient(circle at 40% 40%,var(--accent),transparent 68%)",
-                animation: "blobA 22s var(--ease) infinite",
-              }}
-            />
-            <div
-              style={{
-                position: "absolute",
-                right: "4%",
-                top: "26%",
-                width: "34vw",
-                height: "34vw",
-                borderRadius: "50%",
-                background: "radial-gradient(circle at 60% 40%,oklch(60% 0.14 262),transparent 66%)",
-                animation: "blobB 28s var(--ease) infinite",
-              }}
-            />
-          </div>
+          <ParallaxBlobs />
           <div data-reveal style={{ position: "relative", zIndex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", gap: "clamp(12px,1.6vw,20px)", margin: "0 0 clamp(16px,2.4vw,32px)", flexWrap: "wrap" }}>
               <span style={{ width: "clamp(28px,4vw,56px)", height: 3, background: "var(--accentText)" }} />
@@ -717,31 +872,7 @@ export default function Home() {
               <div style={{ font: `700 clamp(32px,5.6vw,76px)/1.12 ${SG}`, letterSpacing: "-.025em", maxWidth: "22ch" }}>
                 {headlinePrefix}
               </div>
-              <div style={{ position: "relative", margin: "clamp(6px,1vw,14px) 0 0" }}>
-                <div
-                  ref={measureRef}
-                  aria-hidden="true"
-                  style={{ position: "absolute", inset: "0 0 auto 0", visibility: "hidden", pointerEvents: "none" }}
-                >
-                  {headlineEndings.map((e) => (
-                    <div key={e} style={{ font: `700 clamp(34px,8.6vw,116px)/1.02 ${SG}`, letterSpacing: "-.035em" }}>
-                      {e}
-                    </div>
-                  ))}
-                </div>
-                <div
-                  style={{
-                    height: typedHeight,
-                    overflow: "hidden",
-                    transition: "height 0.25s var(--ease)",
-                  }}
-                >
-                  <div ref={typedRef} style={{ font: `700 clamp(34px,8.6vw,116px)/1.02 ${SG}`, letterSpacing: "-.035em" }}>
-                    <span style={{ color: "var(--accentText)" }}>{typed}</span>
-                    <span className="caret" style={{ color: "var(--accentText)" }}>|</span>
-                  </div>
-                </div>
-              </div>
+              <TypedHeadline onCompensationChange={setSpacerHeight} />
             </h1>
             <p style={{ margin: "clamp(24px,3vw,40px) 0 0", maxWidth: "56ch", font: `400 clamp(16px,1.3vw,19px)/1.6 ${SG}`, color: "var(--textBody)" }}>
               4+ years shipping production RAG, LLM and agentic systems — turning 4,000-page audits, biopharma research and financial operations into work software does on its own.
@@ -781,7 +912,7 @@ export default function Home() {
             </div>
             <div
               style={{
-                height: maxTypedHeight !== undefined ? Math.max(0, maxTypedHeight - (typedHeight ?? 0)) : 0,
+                height: spacerHeight,
                 transition: "height 0.25s var(--ease)",
               }}
             />
@@ -792,7 +923,7 @@ export default function Home() {
               position: "relative",
               zIndex: 1,
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))",
+              gridTemplateColumns: "repeat(auto-fit,minmax(min(150px,100%),1fr))",
               gap: "clamp(16px,2vw,32px)",
               marginTop: "clamp(48px,6vw,96px)",
               paddingTop: 32,
@@ -849,7 +980,7 @@ export default function Home() {
                 data-reveal
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit,minmax(320px,1fr))",
+                  gridTemplateColumns: "repeat(auto-fit,minmax(min(320px,100%),1fr))",
                   gap: "clamp(32px,5vw,80px)",
                   alignItems: "center",
                   paddingBottom: i === projects.length - 1 ? "clamp(32px,4vw,64px)" : "clamp(64px,9vw,128px)",
@@ -871,9 +1002,9 @@ export default function Home() {
               <div
                 key={role.title}
                 data-reveal
+                className="exp-row"
                 style={{
                   display: "grid",
-                  gridTemplateColumns: "minmax(180px,1fr) 2.2fr",
                   gap: "clamp(20px,3vw,48px)",
                   padding: "clamp(24px,3vw,40px) 0",
                   borderTop: "1px solid var(--line)",
@@ -936,11 +1067,19 @@ export default function Home() {
                     {open === i ? "–" : "+"}
                   </span>
                 </div>
-                {open === i && (
-                  <p style={{ margin: 0, padding: "0 0 clamp(24px,3vw,32px)", maxWidth: "62ch", font: `400 16px/1.9 ${SG}`, color: "var(--textBody)" }}>
-                    {item.content}
-                  </p>
-                )}
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateRows: open === i ? "1fr" : "0fr",
+                    transition: "grid-template-rows 0.35s var(--ease)",
+                  }}
+                >
+                  <div style={{ overflow: "hidden" }}>
+                    <p style={{ margin: 0, padding: "0 0 clamp(24px,3vw,32px)", maxWidth: "62ch", font: `400 16px/1.9 ${SG}`, color: "var(--textBody)" }}>
+                      {item.content}
+                    </p>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
@@ -983,7 +1122,7 @@ export default function Home() {
             </div>
           </div>
           <p style={{ margin: "clamp(48px,7vw,96px) 0 0", paddingTop: 24, borderTop: "1px solid var(--line)", font: `400 13px/1.6 ${JM}`, color: "var(--textLight)" }}>
-            Indraneel Dutta · AI Engineer · India — open to remote AI/ML engineering roles
+            Indraneel Dutta · AI Engineer · India — open to remote AI/ML engineering roles and consulting engagements
           </p>
         </section>
       </main>
