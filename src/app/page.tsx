@@ -14,7 +14,7 @@ const person = {
   name: SITE.name,
   url: SITE_URL,
   image: `${SITE_URL}/images/portrait.jpg`,
-  jobTitle: "AI Engineer",
+  jobTitle: "Freelance AI Engineer",
   description: SITE.description,
   email: `mailto:${SITE.email}`,
   address: { "@type": "PostalAddress", addressCountry: "IN" },
@@ -36,7 +36,25 @@ const person = {
     "Python",
   ],
   sameAs: [SITE.links.linkedin, SITE.links.github, SITE.links.instagram],
+  makesOffer: [
+    ["AI agents and automation", "Multi-agent workflows and tool-using agents that take real tasks end to end."],
+    ["RAG and knowledge assistants", "Chat and search over documents and databases that answer with sources (RAG, semantic search, NL-SQL)."],
+    ["Full product builds", "Complete web or mobile products from backend and APIs to deployment."],
+    ["AI integration into existing software", "Categorisation, extraction, summaries and reporting added to existing products and workflows."],
+  ].map(([name, description]) => ({
+    "@type": "Offer",
+    itemOffered: { "@type": "Service", name, description, provider: { "@id": `${SITE_URL}/#person` } },
+  })),
 };
+
+// Must match the visible Q&A section in home.html word for word.
+const faq = [
+  ["Do you take freelance AI projects?", "Yes. I work as a freelance AI engineer on fixed-scope projects, monthly retainers, hourly or contract work, and full product builds. I work remotely from India."],
+  ["What can you build?", "AI agents and automations, RAG and knowledge assistants over your documents and data, AI features inside existing software, and complete web or mobile products from backend to launch."],
+  ["Why hire a freelancer instead of an AI agency?", "You work directly with the senior engineer who designs and writes the software, so there is no hand-off between a sales team and a junior team. I have shipped production AI systems for audit firms, biopharma and fintech companies."],
+  ["What does “clean software” mean in practice?", "Code your team can read and own: tested, documented and deployed for real, not a demo that only runs on my laptop. The report platform I led went to production with two large audit firms after penetration testing."],
+  ["How do we start?", "Send a short note about what you want to build by email or WhatsApp. I am also open to the right full-time remote AI role."],
+];
 
 const projects = [
   ["Enterprise Report Generation Platform", "Multi-agent system that writes 3,000–4,000 page audit reports from SharePoint documents; in production with two large audit firms (Greychain AI)."],
@@ -60,6 +78,11 @@ const jsonLd = {
       isPartOf: { "@id": `${SITE_URL}/#website` },
       mainEntity: { "@id": `${SITE_URL}/#person` },
       dateModified: "2026-11-28",
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
     },
     {
       "@type": "ItemList",

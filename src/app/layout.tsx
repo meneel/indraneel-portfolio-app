@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   authors: [{ name: SITE.name, url: SITE_URL }],
   keywords: [
     "Indraneel Dutta",
+    "freelance AI engineer",
+    "hire AI engineer",
+    "AI agent development",
     "AI engineer",
     "RAG",
     "LLM",

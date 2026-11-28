@@ -55,7 +55,7 @@ html{background:var(--bg)}
 .logo{display:flex;align-items:flex-end;gap:3px;font-size:24px;font-weight:700;letter-spacing:-.04em;line-height:1}
 .logo i{width:7px;height:7px;margin-bottom:3px;background:var(--acc)}
 .meta{order:9;flex:1 0 100%;display:flex;gap:10px 28px;padding-bottom:12px;font-size:13px;line-height:1.35;color:var(--text);max-height:64px;overflow:hidden;transition:max-height .5s cubic-bezier(.22,1,.36,1),padding-bottom .5s cubic-bezier(.22,1,.36,1),opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s}
-.meta p{min-width:0;white-space:nowrap}
+.meta p{flex:none;white-space:nowrap}
 .meta span{display:block;color:var(--mute)}
 /* folds away on scroll instead of snapping off; visibility drops after the fold so it leaves the accessibility tree */
 .js .top.scrolled .meta{max-height:0;padding-bottom:0;opacity:0;transform:translateY(-6px);visibility:hidden;transition:max-height .5s cubic-bezier(.22,1,.36,1),padding-bottom .5s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s}
@@ -78,7 +78,9 @@ html{background:var(--bg)}
 .tgl svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme="light"] .tgl .sun,:root:not([data-theme="light"]) .tgl .moon,html:not(.js) .tgl{display:none}
 .top .end{display:flex;align-items:center;gap:8px}
-@media (min-width:980px){.nav{display:flex}}
+@media (min-width:1100px){.nav{display:flex}}
+/* six section links: tighter spacing so the inline meta keeps its labels */
+@media (min-width:1280px){.nav a{padding:10px 8px}.nav a::after{left:8px;right:8px}}
 
 /* hero: black ground, tile mosaic on a canvas behind real text */
 .hero{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;min-height:100svh;background:var(--hero)}
@@ -482,3 +484,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
   .js .pane .s,.js .file .s{opacity:1;transform:none}
   .files{--tilt:0deg}
 }
+
+/* services: reuses the record cards; ways of working as quiet chips */
+.svcs .seal{font-size:21px}
+.ways{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.ways li{padding:9px 14px;border-radius:999px;background:var(--s1);font-size:14.5px;color:var(--body)}
+
+/* faq: native details/summary, one tap target per question */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:20px 2px;cursor:pointer;list-style:none;font-size:clamp(18px,1.7vw,22px);font-weight:500;letter-spacing:-.015em;color:var(--text)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--s1);color:var(--acc);font-size:18px;transition:transform .4s var(--e)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{max-width:68ch;margin:0;padding:0 2px 22px;font-size:16px;line-height:1.65;color:var(--body)}
+.faq details p a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}

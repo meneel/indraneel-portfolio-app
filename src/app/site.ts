@@ -3,9 +3,9 @@ export const SITE_URL = "https://www.indraneeldutta.com";
 
 export const SITE = {
   name: "Indraneel Dutta",
-  title: "Indraneel Dutta — AI Engineer (RAG, LLMs, Agentic Systems)",
+  title: "Indraneel Dutta — Freelance AI Engineer | AI agents, RAG and full product builds",
   description:
-    "Indraneel Dutta is an AI engineer in India with 4+ years shipping production RAG, LLM and multi-agent systems — enterprise report generation, biopharma intelligence and financial automation.",
+    "Freelance AI engineer in India. I build and ship clean, production-grade AI software for startups and businesses — AI agents, RAG assistants, automation and full web or mobile products. 4+ years in production.",
   links: {
     linkedin: "https://www.linkedin.com/in/meneel/",
     github: "https://github.com/meneel",
