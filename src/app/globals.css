@@ -92,8 +92,9 @@ html:not(.js) .hero{background:var(--hero) radial-gradient(rgba(var(--fg),.1) 1p
 .band{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(14px,1.6vw,24px)}
 .lede{max-width:43ch;font-size:clamp(15.5px,1.2vw,18px);line-height:1.5;color:var(--body)}
 .lede b{font-weight:500;color:var(--text)}
-.explore{display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 7px 0 22px;border:1px solid rgba(var(--fg),.3);border-radius:999px;background:rgba(var(--hero-c),.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:15px;white-space:nowrap;transition:border-color .3s,background-color .3s}
-.explore i{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on);font-style:normal;font-size:17px;transition:transform .45s var(--e)}
+/* sits above the giant name: the italic "Dutta" glyph box reaches up over this row and was swallowing clicks */
+.explore{position:relative;z-index:2;display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 8px 0 24px;border:1px solid rgba(var(--fg),.3);border-radius:999px;background:rgba(var(--hero-c),.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:15px;white-space:nowrap;transition:border-color .3s,background-color .3s}
+.explore i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on);font-style:normal;font-size:17px;transition:transform .45s var(--e)}
 .explore:hover{border-color:var(--acc);background:rgba(var(--hero-c),.8)}
 .explore:hover i{transform:translateY(3px)}
 .name{font-family:var(--serif);font-style:italic;font-weight:400;font-size:25vw;line-height:.84;letter-spacing:-.02em;color:var(--text)}
