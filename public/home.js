@@ -222,7 +222,9 @@
       raf = 0;
       var t = now - t0, half = cell / 2, i, o;
       // scroll progress through the hero, smoothed so the burst eases rather than tracking the wheel 1:1
-      var aim = calm ? 0 : clamp(scrollY / (H * 0.7));
+      // H is 0 until the portrait is built (images still loading); 0/0 would poison scat with NaN for good
+      var aim = calm || !H ? 0 : clamp(scrollY / (H * 0.7));
+      if (!(scat >= 0)) scat = 0;
       scat += (aim - scat) * 0.12; if (Math.abs(aim - scat) < 0.0005) scat = aim;
       var e = scat * scat * (3 - 2 * scat);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
