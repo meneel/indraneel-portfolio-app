@@ -31,3 +31,14 @@ AI answer engines.
 ## Known limits
 - Not tested in Safari, on real phones, or with a screen reader. Performance score not measured (the audit tool used
   excludes it).
+
+## Freelance positioning (decided 2026-11-28)
+- Audience: freelance clients first, still open to the right remote role. Label: "Freelance AI engineer" (not an agency).
+- Engagements offered: fixed-scope projects, monthly retainers, hourly/contract, full product builds.
+- Added: "What I build for you" services section, "Hiring questions" Q&A (FAQPage JSON-LD must match its visible text
+  word for word), Service offers on the Person, "Hire me" in llms.txt, pill "Available for freelance".
+- Live check after deploy: portrait renders (canvas lit pixels), schema.org validator 0 errors / 0 warnings,
+  Lighthouse mobile 100/100/100/100.
+- Lesson: a scroll-scatter change shipped a blank portrait on production (0/0 before the canvas was sized under slow
+  image loads); local checks missed it because local images load instantly. Test asset-dependent code with delayed
+  images, and check the live hero first after every deploy.
