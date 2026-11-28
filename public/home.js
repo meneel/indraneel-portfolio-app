@@ -360,6 +360,10 @@
     place(); fromHash();
   })();
 
+  // faq: one answer open at a time, for browsers without <details name>
+  var qs = [].slice.call(document.querySelectorAll('.faq details'));
+  qs.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) qs.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+
   // toolkit marquee: duplicate the list so the loop is seamless
   var strip = document.getElementById('strip');
   if (strip && !calm) {
@@ -385,6 +389,7 @@
         if (links[en.target.id]) links[en.target.id].setAttribute('aria-current', 'true');
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['work', 'independent', 'experience', 'education', 'contact'].forEach(function (id) { spy.observe(document.getElementById(id)); });
+    // watch whatever the nav links to, so adding a nav link can never leave it un-highlighted
+    Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
   }
 })();
