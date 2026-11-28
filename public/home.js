@@ -262,8 +262,17 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(go); else go();
     });
 
-    hero.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; });
-    hero.addEventListener('pointerleave', function () { ptr.x = ptr.y = -9999; });
+    function aim(x, y) { var r = cv.getBoundingClientRect(); ptr.x = x - r.left; ptr.y = y - r.top; }
+    hero.addEventListener('pointermove', function (e) { if (e.pointerType !== 'touch') aim(e.clientX, e.clientY); });
+    hero.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') ptr.x = ptr.y = -9999; });
+    // touch: pointer events stop (pointercancel) as soon as the browser starts scrolling, so follow the finger with
+    // passive touch events instead; they keep firing during the scroll and never block it
+    var lift;
+    function touch(e) { var t = e.touches[0]; if (t) { clearTimeout(lift); aim(t.clientX, t.clientY); } }
+    hero.addEventListener('touchstart', touch, { passive: true });
+    hero.addEventListener('touchmove', touch, { passive: true });
+    hero.addEventListener('touchend', function () { clearTimeout(lift); lift = setTimeout(function () { ptr.x = ptr.y = -9999; }, 450); }, { passive: true });
+    hero.addEventListener('touchcancel', function () { ptr.x = ptr.y = -9999; }, { passive: true });
     document.addEventListener('visibilitychange', run);
     document.addEventListener('themechange', function () { if (atlas) build(false); });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { onscreen = es[0].isIntersecting; run(); }).observe(hero);
