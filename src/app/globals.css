@@ -225,3 +225,21 @@ a:hover {
 .toolkit-row:hover {
   opacity: 0.75;
 }
+
+.side-card {
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.4s var(--ease),
+    background-color 0.6s var(--ease);
+}
+.side-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accentText);
+}
+
+/* five vertical nav links need the room on short laptop screens */
+@media (max-height: 820px) {
+  .nav-rule {
+    display: none;
+  }
+}

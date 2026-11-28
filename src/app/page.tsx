@@ -81,6 +81,61 @@ const projects = [
   },
 ];
 
+const sideProjects: {
+  status: string;
+  title: string;
+  hook: string;
+  body: string;
+  credit?: string;
+  tags: string[];
+  href?: string;
+}[] = [
+  {
+    status: "In development · Android",
+    title: "Eddy",
+    hook: "The reel you saved shows up when you open Zomato.",
+    body: "Save links, screenshots and voice notes. AI works out what each one is for (visit, buy, do, learn) and brings it back at the moment you decide, inside the app where it's useful. An Ask agent uses tools for memory, lists, trip plans, weather and location, shows its steps live, and is guarded by a test suite that replays whole conversations.",
+    tags: ["Flutter", "Supabase", "Gemini", "Agent tools"],
+  },
+  {
+    status: "Shipped · Open source",
+    title: "Fire TV Debloat",
+    hook: "A fast, ad-free, Apple-TV-style Home for a 1 GB Fire TV Stick Lite, no root.",
+    body: "A tiered debloat that can be undone in full (it only disables packages, never uninstalls), plus a modified launcher with a full-screen Featured screen of titles on your own apps, a glass dock, Continue watching and an Aurora screensaver. A Home-button hook hands off to it in about 2–3 s.",
+    credit: "Launcher and hook are my forks of CleanYourTV (Gathin) and dumbtv, both MIT.",
+    tags: ["Android", "ADB", "Java", "Shell"],
+    href: "https://github.com/meneel/firetvdebloate",
+  },
+  {
+    status: "Experiment · macOS",
+    title: "Cue",
+    hook: "Control your Mac with your voice.",
+    body: "Streams speech to Deepgram, reads the app's controls from the macOS Accessibility tree, and lets TypeSafe's Jev choose the next action. It then re-reads the app to check the result before going on. It starts preparing an action before you finish speaking, and stops rather than repeat input it's unsure of.",
+    tags: ["Swift", "Accessibility API", "Deepgram", "TypeSafe Jev"],
+  },
+  {
+    status: "In design · macOS",
+    title: "Lumen",
+    hook: "A meeting copilot that never sends a bot to your call.",
+    body: "Architecture for a native Mac assistant. It detects scheduled and impromptu meetings, transcribes on the device and keeps only text, and makes transcripts searchable alongside Gmail, Calendar, Drive and Slack through an agent loop. Nothing records unless you choose it.",
+    tags: ["Swift", "On-device speech-to-text", "pgvector", "Claude API"],
+  },
+  {
+    status: "Research · macOS",
+    title: "LifeOS (working name)",
+    hook: "Your memory, on your Mac, in files you own.",
+    body: "Specs for a local memory layer every AI you use can read: a local MCP server, a Markdown copy of what it remembers, and a log of what left the Mac. Eight feasibility studies and user research done; the build hasn't started.",
+    tags: ["MCP", "Local-first", "Product research"],
+  },
+  {
+    status: "Write-up",
+    title: "Windows games on Apple Silicon",
+    hook: "DirectX 11 games on a fanless MacBook Air M4.",
+    body: "A tested playbook for Heroic and Wine: which Wine version pairs with which graphics layer (DXVK, DXMT, Apple's Game Porting Toolkit), and how each mismatch fails.",
+    tags: ["Wine", "DXVK", "Metal"],
+  },
+];
+
 const experience = [
   {
     period: "Jan 2026 — Present",
@@ -507,7 +562,7 @@ export default function Home() {
   };
 
   useEffect(() => {
-    const sections = ["projects", "experience", "education", "contact"]
+    const sections = ["projects", "independent", "experience", "education", "contact"]
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
     const spy = new IntersectionObserver(
@@ -798,9 +853,10 @@ export default function Home() {
           <span style={{ font: `700 21px/1 ${SG}`, color: "var(--text)", letterSpacing: "-.035em" }}>id</span>
           <span style={{ width: 6, height: 6, background: "var(--accentText)", marginBottom: 2 }} />
         </a>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "clamp(16px,3vh,40px)" }}>
           {[
             { href: "#projects", label: "Projects" },
+            { href: "#independent", label: "Independent" },
             { href: "#experience", label: "Experience" },
             { href: "#education", label: "Education" },
             { href: "#contact", label: "Contact" },
@@ -855,7 +911,7 @@ export default function Home() {
               </svg>
             )}
           </button>
-          <div style={{ width: 1, height: 48, background: "linear-gradient(var(--accent),transparent)" }} />
+          <div className="nav-rule" style={{ width: 1, height: 48, background: "linear-gradient(var(--accent),transparent)" }} />
         </div>
       </nav>
 
@@ -999,10 +1055,58 @@ export default function Home() {
           })}
         </section>
 
+        {/* independent work */}
+        <section id="independent" style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(48px,7vw,96px) 0 0", scrollMarginTop: 40 }}>
+          <p data-reveal style={{ margin: "0 0 clamp(32px,4vw,64px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
+            02 — Independent work
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(400px,100%),1fr))", gap: "clamp(16px,2vw,24px)" }}>
+            {sideProjects.map((sp) => (
+              <article
+                key={sp.title}
+                data-reveal
+                className="side-card"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 14,
+                  padding: "clamp(24px,2.6vw,32px)",
+                  background: "var(--bgLight)",
+                  border: "1px solid var(--line)",
+                  clipPath: "polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)",
+                }}
+              >
+                <p style={{ margin: 0, font: `500 11px/1.4 ${JM}`, letterSpacing: ".2em", textTransform: "uppercase", color: "var(--accentText)" }}>
+                  {sp.status}
+                </p>
+                <h3 style={{ margin: 0, font: `700 clamp(22px,2.2vw,28px)/1.15 ${SG}`, letterSpacing: "-.02em" }}>{sp.title}</h3>
+                <p style={{ margin: 0, font: `500 17px/1.45 ${SG}`, color: "var(--text)" }}>{sp.hook}</p>
+                <p style={{ margin: 0, font: `400 15px/1.6 ${SG}`, color: "var(--textBody)" }}>{sp.body}</p>
+                {sp.credit && <p style={{ margin: 0, font: `400 13px/1.5 ${JM}`, color: "var(--textLight)" }}>{sp.credit}</p>}
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: "auto", paddingTop: 6 }}>
+                  {sp.tags.map((tag) => (
+                    <span key={tag} style={tagStyle}>{tag}</span>
+                  ))}
+                </div>
+                {sp.href && (
+                  <a
+                    href={sp.href}
+                    target="_blank"
+                    rel="noopener"
+                    style={{ alignSelf: "flex-start", font: `500 14px/1 ${JM}`, color: "var(--text)", borderBottom: "2px solid var(--accentText)", paddingBottom: 4 }}
+                  >
+                    View on GitHub ↗
+                  </a>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+
         {/* experience */}
         <section id="experience" style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(48px,7vw,96px) 0 0", scrollMarginTop: 40 }}>
           <p data-reveal style={{ margin: "0 0 clamp(32px,4vw,64px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
-            02 — Experience
+            03 — Experience
           </p>
           <div style={{ display: "flex", flexDirection: "column" }}>
             {experience.map((role, i) => (
@@ -1034,7 +1138,7 @@ export default function Home() {
         {/* education */}
         <section id="education" style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(48px,7vw,96px) 0 0", scrollMarginTop: 40 }}>
           <p data-reveal style={{ margin: "0 0 clamp(32px,4vw,64px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
-            03 — Education
+            04 — Education
           </p>
           <div style={{ display: "flex", flexDirection: "column" }}>
             {education.map((role, i) => (
@@ -1066,7 +1170,7 @@ export default function Home() {
         {/* toolkit */}
         <section style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(48px,7vw,96px) 0 0" }}>
           <p data-reveal style={{ margin: "0 0 clamp(32px,4vw,64px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
-            04 — Toolkit
+            05 — Toolkit
           </p>
           <div data-reveal style={{ display: "flex", flexDirection: "column", maxWidth: 900 }}>
             {toolkit.map((item, i) => (
@@ -1127,7 +1231,7 @@ export default function Home() {
         {/* contact */}
         <section id="contact" style={{ maxWidth: 1096, margin: "0 auto", padding: "clamp(64px,10vw,128px) 0 clamp(48px,6vw,96px)", scrollMarginTop: 40 }}>
           <p data-reveal style={{ margin: "0 0 clamp(24px,3vw,40px)", font: `500 12px/1 ${JM}`, letterSpacing: ".3em", textTransform: "uppercase", color: "var(--textLight)" }}>
-            05 — Contact
+            06 — Contact
           </p>
           <h2 data-reveal style={{ margin: 0, font: `700 clamp(34px,6vw,84px)/1.05 ${SG}`, letterSpacing: "-.03em", maxWidth: "18ch" }}>
             Building something ambitious with AI?
