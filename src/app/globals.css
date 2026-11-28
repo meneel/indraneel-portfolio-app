@@ -89,6 +89,8 @@ html:not(.js) .hero{background:var(--hero) radial-gradient(rgba(var(--fg),.1) 1p
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48%;background:linear-gradient(to bottom,transparent,rgba(var(--hero-c),.78) 62%,rgba(var(--hero-c),.9));pointer-events:none}
 .hero::after{height:60%}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:132px;padding-bottom:clamp(12px,1.8vw,26px)}
+/* phones/tablets: the portrait sits above the text, so fade it out just before the lede, whatever the screen height */
+@media (max-width:979px){.hero .wrap{background:linear-gradient(to bottom,transparent 56px,rgba(var(--hero-c),.94) 124px)}}
 .band{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(14px,1.6vw,24px)}
 .lede{max-width:43ch;font-size:clamp(15.5px,1.2vw,18px);line-height:1.5;color:var(--body)}
 .lede b{font-weight:500;color:var(--text)}

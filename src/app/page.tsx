@@ -49,7 +49,7 @@ const person = {
 
 // Must match the visible Q&A section in home.html word for word.
 const faq = [
-  ["Do you take freelance AI projects?", "Yes. I work as a freelance AI engineer on fixed-scope projects, monthly retainers, hourly or contract work, and full product builds. I work remotely from India."],
+  ["Do you take freelance AI projects?", "Yes. As a freelance AI engineer, I take on fixed-scope projects, monthly retainers, hourly or contract work, and full product builds, working remotely from India."],
   ["What can you build?", "AI agents and automations, RAG and knowledge assistants over your documents and data, AI features inside existing software, and complete web or mobile products from backend to launch."],
   ["Why hire a freelancer instead of an AI agency?", "You work directly with the senior engineer who designs and writes the software, so there is no hand-off between a sales team and a junior team. I have shipped production AI systems for audit firms, biopharma and fintech companies."],
   ["What does “clean software” mean in practice?", "Code your team can read and own: tested, documented and deployed for real, not a demo that only runs on my laptop. The report platform I led went to production with two large audit firms after penetration testing."],
@@ -57,7 +57,7 @@ const faq = [
 ];
 
 const projects = [
-  ["Enterprise Report Generation Platform", "Multi-agent system that writes 3,000–4,000 page audit reports from SharePoint documents; in production with two large audit firms (Greychain AI)."],
+  ["Enterprise Report Generation Platform", "Multi-agent system that writes 3,000–4,000-page audit reports from SharePoint documents; in production with two large audit firms (Greychain AI)."],
   ["AlfaTRx — Biopharma Intelligence", "Plain-English analytics over biopharma data using NL-SQL, RAG and semantic search, with generated charts (Anervea.AI)."],
   ["Care-Easy — Doctor's AI Companion", "Backend that turns prescriptions, diagnostics and clinical notes into patient summaries and diet plans (Anervea.AI)."],
   ["aiaccountant.com — Financial Automation", "Event-driven transaction categorisation with generative AI and RAG on AWS ETL pipelines (Karbon Card)."],

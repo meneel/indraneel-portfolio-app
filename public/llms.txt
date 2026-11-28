@@ -10,7 +10,7 @@
 Site: [indraneeldutta.com](https://www.indraneeldutta.com)
 
 ## Selected work (in production)
-- Enterprise Report Generation Platform (Greychain AI, 2026–present): lead engineer on a multi-agent system that writes 3,000–4,000 page audit reports from SharePoint documents, with chapter-level validation. Replaced teams of 100+ analysts; live with two large audit firms after penetration testing.
+- Enterprise Report Generation Platform (Greychain AI, 2026–present): lead engineer on a multi-agent system that writes 3,000–4,000-page audit reports from SharePoint documents, with chapter-level validation. Replaced teams of 100+ analysts; live with two large audit firms after penetration testing.
 - AlfaTRx — Biopharma Intelligence (Anervea.AI, 2025): plain-English analytics over biopharma data with NL-SQL, RAG and semantic search, answers streamed with generated charts. ~40% faster insight delivery.
 - Care-Easy — Doctor's AI Companion (Anervea.AI, 2025): backend turning prescriptions, diagnostics and clinical notes into patient summaries and diet plans. 60–70% less manual reporting.
 - aiaccountant.com — Financial Automation (Karbon Card, 2024–2025): event-driven transaction categorisation with generative AI and RAG on AWS ETL pipelines. 90% categorisation accuracy.

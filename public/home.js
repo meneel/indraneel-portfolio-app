@@ -105,7 +105,7 @@
     if (!ctx) return;
     var ACCENT = '#3ddcf2', ASPECT = 677 / 900, MAX_CELLS = 11000, light = false;
     var photo = null, work = [], tiles = [], strays = [], atlas, ts, cell, W = 0, H = 0, dpr = 1, t0 = 0, raf = 0, onscreen = true, scat = 0;
-    var ptr = { x: -9999, y: -9999 }, kind = '';
+    var ptr = { x: -9999, y: -9999 }, kind = '', last = 0;
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     function smooth(a, b, v) { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); }
 
@@ -156,10 +156,17 @@
       cv.width = W * dpr; cv.height = H * dpr;
       // where the figure stands
       var desk = W >= 980, top = desk ? 44 : 96;
-      var ph = desk ? H - top - 24 : Math.min(H * 0.53, (W - 20) / ASPECT), pw = ph * ASPECT;
+      var ph = desk ? H - top - 24 : Math.min(H * 0.53, (W - 20) / ASPECT);
+      // phones: the intro text sits under the figure; keep the face above it (the lower part fades out), short screens included
+      var wrap = hero.querySelector('.wrap');
+      if (!desk && wrap) ph = Math.max(120, Math.min(ph, (wrap.getBoundingClientRect().top - r.top + parseFloat(getComputedStyle(wrap).paddingTop) - top) / 0.8));
+      var pw = ph * ASPECT;
       var bx = (desk ? W * 0.61 : W / 2) - pw / 2;
       cell = Math.max(4, Math.round(pw / 88));
-      while ((pw / cell) * (ph / cell) > MAX_CELLS) cell++; // cap the work per frame
+      // cap the work per frame; phones paint about half the tiles (each tile is one drawImage, and that is what
+      // makes mobile Chrome drop frames), at a size where the face still reads
+      var budget = desk ? MAX_CELLS : 6100;
+      while ((pw / cell) * (ph / cell) > budget) cell++;
       var cols = Math.round(pw / cell), rows = Math.round(ph / cell), px = source(cols, rows);
       // every tile is painted once into an offscreen atlas; a frame is then one drawImage per tile
       ts = Math.ceil(cell * dpr);
@@ -197,7 +204,7 @@
           ql = Math.sqrt(qx * qx + qy * qy) || 1, qd = (0.35 + 0.65 * Math.random()) * Math.max(W, H) * 0.7;
         tiles.push({ hx: hx, hy: hy, sx: hx + Math.cos(ang) * dist, sy: hy + Math.sin(ang) * dist, ox: 0, oy: 0, qx: qx / ql * qd, qy: qy / ql * qd - Math.random() * H * 0.15,
           s: Math.max(1, Math.round((cell - (cell > 6 ? 1 : 0.5)) * (paper ? 0.98 - 0.16 * l : 0.42 + 0.58 * l) * Math.min(1, 0.45 + a) * dpr)) / dpr, al: (paper ? 0.95 : 0.14 + 0.86 * l) * Math.min(1, a * 1.3),
-          d: Math.random() * 900 + v * 600, ph: Math.random() * 6.283, ax: ax, ay: ay });
+          d: Math.random() * 600 + v * 400, ph: Math.random() * 6.283, ax: ax, ay: ay });
       }
       // black and white: strip the colour from every project fragment in one pass, then lay the few accent tiles on top
       ag.globalAlpha = 1; ag.globalCompositeOperation = 'saturation'; ag.fillStyle = '#000'; ag.fillRect(0, 0, atlas.width, atlas.height);
@@ -221,30 +228,36 @@
     function frame(now) {
       raf = 0;
       var t = now - t0, half = cell / 2, i, o;
+      // easing by elapsed time, not per frame, so a slow phone does not also make the motion slow
+      var dt = Math.min(64, last ? now - last : 16.7); last = now;
+      var k = 1 - Math.pow(0.88, dt / 16.7), drift = dt / 16.7;
       // scroll progress through the hero, smoothed so the burst eases rather than tracking the wheel 1:1
       // H is 0 until the portrait is built (images still loading); 0/0 would poison scat with NaN for good
       var aim = calm || !H ? 0 : clamp(scrollY / (H * 0.7));
       if (!(scat >= 0)) scat = 0;
-      scat += (aim - scat) * 0.12; if (Math.abs(aim - scat) < 0.0005) scat = aim;
+      scat += (aim - scat) * k; if (Math.abs(aim - scat) < 0.0005) scat = aim;
       var e = scat * scat * (3 - 2 * scat);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
       for (i = 0; i < tiles.length; i++) {
         o = tiles[i];
-        var p = clamp((t - o.d) / 1500); if (p <= 0) continue;
+        var p = clamp((t - o.d) / 1100); if (p <= 0) continue;
         p = 1 - Math.pow(1 - p, 4);
         // pointer: tiles lean away, then settle back
         var dx = o.hx + half - ptr.x, dy = o.hy + half - ptr.y, d2 = dx * dx + dy * dy, tx = 0, ty = 0;
         if (d2 < 8100) { var dd = Math.sqrt(d2) || 1, f = (1 - dd / 90) * 11; tx = dx / dd * f; ty = dy / dd * f; }
-        o.ox += (tx - o.ox) * 0.12; o.oy += (ty - o.oy) * 0.12;
+        o.ox += (tx - o.ox) * k; o.oy += (ty - o.oy) * k;
+        var px = o.sx + (o.hx - o.sx) * p + o.ox + o.qx * e + half - o.s / 2, py = o.sy + (o.hy - o.sy) * p + o.oy + o.qy * e + half - o.s / 2;
+        // scattered tiles that have flown off the canvas cost a drawImage for nothing: skip them
+        if (px < -o.s || py < -o.s || px > W || py > H) continue;
         ctx.globalAlpha = o.al * p * (calm ? 1 : 0.84 + 0.16 * Math.sin(t * 0.0013 + o.ph)) * (1 - 0.85 * e);
         // snapped to device pixels: fractional squares shimmer into moiré
-        ctx.drawImage(atlas, o.ax, o.ay, ts, ts, Math.round((o.sx + (o.hx - o.sx) * p + o.ox + o.qx * e + half - o.s / 2) * dpr) / dpr, Math.round((o.sy + (o.hy - o.sy) * p + o.oy + o.qy * e + half - o.s / 2) * dpr) / dpr, o.s, o.s);
+        ctx.drawImage(atlas, o.ax, o.ay, ts, ts, Math.round(px * dpr) / dpr, Math.round(py * dpr) / dpr, o.s, o.s);
       }
       var fade = clamp(t / 1800);
       for (i = 0; i < strays.length; i++) {
         o = strays[i];
-        if (!calm) { o.x = (o.x + o.vx + W) % W; o.y = (o.y + o.vy + H) % H; }
+        if (!calm) { o.x = (o.x + o.vx * drift + W) % W; o.y = (o.y + o.vy * drift + H) % H; }
         ctx.globalAlpha = o.al * fade * (calm ? 1 : 0.6 + 0.4 * Math.sin(t * 0.001 + o.ph));
         ctx.fillStyle = o.c; ctx.fillRect(o.x, o.y, o.s, o.s);
       }
@@ -252,7 +265,7 @@
       run();
     }
     // the loop only runs while the hero is on screen, the tab is visible and motion is allowed
-    function run() { if (!raf && !calm && onscreen && !document.hidden) raf = requestAnimationFrame(frame); }
+    function run() { if (!raf && !calm && onscreen && !document.hidden) { if (!tiles.length || !last || performance.now() - last > 100) last = 0; raf = requestAnimationFrame(frame); } }
 
     function load(src) { return new Promise(function (res) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = src; }); }
     Promise.all(['/images/portrait.jpg', '/images/eddy-stream.jpg', '/images/eddy-nudges.jpg', '/images/firetv-landscape.jpg', '/images/cue.png'].map(load)).then(function (r) {
