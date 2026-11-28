@@ -1,0 +1,33 @@
+# Indraneel Dutta
+
+> AI engineer based in India with 4+ years shipping production RAG, LLM and multi-agent systems. Currently AI Engineer at Greychain AI. Open to remote AI/ML engineering roles.
+
+Site: [indraneeldutta.com](https://www.indraneeldutta.com)
+
+## Selected work (in production)
+- Enterprise Report Generation Platform (Greychain AI, 2026–present): lead engineer on a multi-agent system that writes 3,000–4,000 page audit reports from SharePoint documents, with chapter-level validation. Replaced teams of 100+ analysts; live with two large audit firms after penetration testing.
+- AlfaTRx — Biopharma Intelligence (Anervea.AI, 2025): plain-English analytics over biopharma data with NL-SQL, RAG and semantic search, answers streamed with generated charts. ~40% faster insight delivery.
+- Care-Easy — Doctor's AI Companion (Anervea.AI, 2025): backend turning prescriptions, diagnostics and clinical notes into patient summaries and diet plans. 60–70% less manual reporting.
+- aiaccountant.com — Financial Automation (Karbon Card, 2024–2025): event-driven transaction categorisation with generative AI and RAG on AWS ETL pipelines. 90% categorisation accuracy.
+
+## Independent work
+- Eddy (in development, Android): brings saved links, screenshots and voice notes back at the moment they are useful.
+- [Fire TV Debloat](https://github.com/meneel/firetvdebloate) (shipped, open source): a fast, ad-free, Apple-TV-style Home for a 1 GB Fire TV Stick Lite, no root.
+- Cue (experiment, macOS): voice control using Deepgram, the Accessibility tree and TypeSafe's Jev.
+- Lumen (in design), LifeOS (research), and a write-up on running DirectX 11 games on Apple Silicon.
+
+## Experience
+- AI Engineer, Greychain AI (Jan 2026 – present, remote)
+- AI/ML Engineer, Anervea.AI (Jun–Dec 2025, Pune)
+- Software Engineer I, AI/ML, Karbon Card (Jul 2023 – Jun 2025, Bengaluru); Data Scientist Intern (2022–2023)
+- Software Developer Intern, Inspirigence Works (2021–2022, Kolkata)
+
+## Education
+- MSc Computer Science, AI & Machine Learning — Woolf (2023–2026)
+- B.Tech Computer Science (Hons), Minor in Finance — Lovely Professional University (2019–2023)
+
+## Contact
+- [Email](mailto:meneel2000@outlook.com): meneel2000@outlook.com
+- [LinkedIn](https://www.linkedin.com/in/meneel/)
+- [GitHub](https://github.com/meneel)
+- [Instagram](https://www.instagram.com/iindraneel.dutta_/)
