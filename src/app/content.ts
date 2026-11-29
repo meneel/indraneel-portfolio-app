@@ -53,8 +53,8 @@ export const HIRE: Doc = {
     "I’m Indraneel Dutta, an AI engineer in India. I design, build and ship production AI software for startups and businesses: agents, RAG assistants, automations and complete products. You work with me directly, from the first note to deployment.",
   facts: [
     ["4+ yrs", "shipping AI to production"],
-    ["100+", "analyst roles automated"],
-    ["2", "large audit firms running my platform"],
+    ["100+", "analysts’ work automated"],
+    ["2", "large audit firms in production"],
     ["~40%", "faster insight delivery (AlfaTRx)"],
   ],
   blocks: [
@@ -143,7 +143,7 @@ export const SERVICES: Doc[] = [
           "That is how the report platform I led works: it maps source documents against a table of contents and hands each section to its own writer agent with the right reference material, then validates chapter by chapter.",
         ],
       },
-      { h: "Proof", p: ["100+ analysts’ work replaced by the multi-agent platform I led. It writes 3,000–4,000-page audit reports and runs in production at two large audit firms, after penetration testing."], list: [work.report] },
+      { h: "Proof", p: ["100+ analysts’ manual work, automated by the multi-agent platform I led. It writes 3,000–4,000-page audit reports and runs in production at two large audit firms, after penetration testing."], list: [work.report] },
     ],
     next: [svc.rag, svc.hire],
   },
@@ -275,7 +275,7 @@ export const CASES: Doc[] = [
     kind: "case",
     title: "Multi-Agent Audit Report Generation: Case Study",
     description:
-      "How a multi-agent RAG platform writes 3,000–4,000-page audit reports from SharePoint files, replacing the work of 100+ analysts at two large audit firms.",
+      "A multi-agent RAG platform that writes 3,000–4,000-page audit reports from SharePoint files, automating the work of 100+ analysts. Live at two audit firms.",
     kicker: "Case study · Greychain AI · 2026 · Lead engineer",
     h1: ["Enterprise report ", "generation platform"],
     lede:
@@ -287,7 +287,7 @@ export const CASES: Doc[] = [
       ["Built with", "Python, FastAPI, multi-agent LLMs, RAG, SharePoint, Microsoft Graph"],
     ],
     facts: [
-      ["100+", "analyst roles automated"],
+      ["100+", "analysts’ work automated"],
       ["Weeks", "instead of multi-month cycles"],
       ["2", "large audit firms in production"],
     ],
@@ -295,7 +295,7 @@ export const CASES: Doc[] = [
     blocks: [
       {
         h: "The problem",
-        p: ["Audit reports of thousands of pages were assembled by teams of more than 100 analysts, pulling material from document libraries by hand. Each report took months."],
+        p: ["Audit reports of 3,000–4,000 pages were assembled by hand, by teams of 100+ analysts pulling material from document libraries. Each report took months."],
       },
       {
         h: "What I built",
@@ -304,13 +304,13 @@ export const CASES: Doc[] = [
           "A template mechanism that parses an uploaded reference report, extracts its table of contents and builds the matching chapter and section structure for every new report",
           "Per-section reference snippets and writing instructions for one LLM writer agent per section; the agents query the RAG system themselves, so the work needs almost no manual intervention",
           "Chapter-level validation across every chapter, version control, section-scoped chat assistants, and full editorial control: people can add, edit or remove chapters, by hand or with AI",
-          "The ingestion, templating and validation layers end to end, with enterprise security controls",
+          "Production deployment with enterprise security controls, taken through penetration testing",
         ],
       },
       {
         h: "Results",
         list: [
-          "Replaced the work of teams of 100+ analysts",
+          "Automates work that took teams of 100+ analysts",
           "Multi-month report cycles cut to weeks",
           "Live with two large audit firms after penetration testing",
         ],
@@ -377,7 +377,7 @@ export const CASES: Doc[] = [
     facts: [
       ["60–70%", "less manual reporting"],
       ["≈3×", "better patient comprehension (doctors’ estimate)"],
-      ["100s", "of interactions a day"],
+      ["100s", "of patient interactions a day"],
     ],
     stack: ["Generative AI", "spaCy / NLTK", "Real-time APIs", "Python"],
     blocks: [
