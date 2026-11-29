@@ -17,8 +17,14 @@ The home page is a server-rendered HTML document with a small vanilla script on 
 | `src/app/site.ts` | Site URL, name, description and profile links used by metadata and JSON-LD |
 | `src/app/sitemap.ts`, `src/app/robots.ts`, `public/llms.txt` | Search and AI-crawler files |
 | `src/app/opengraph-image.jpg` | Link-preview image (also `twitter-image.jpg`) |
+| `src/app/content.ts` | Copy for the subpages: hire page, 4 services, 4 case studies, the Mac write-up |
+| `src/app/DocPage.tsx` | Template for those subpages (header, sections, JSON-LD, contact block reused from `home.html`) |
+| `src/app/services/[slug]`, `work/[slug]`, `hire-freelance-ai-engineer`, `writing/…` | Subpage routes; `not-found.tsx` is the 404 |
+| `src/app/layout.tsx` (SVG `#lg`) | Liquid-glass header filter, Chromium only (`html.lg`); other browsers get plain blur |
 
-To change copy, edit `home.html` and, where the same facts appear, `page.tsx` (JSON-LD), `public/llms.txt` and `site.ts`.
+To change copy, edit `home.html` and, where the same facts appear, `content.ts`, `page.tsx` (JSON-LD), `public/llms.txt` and `site.ts`.
+
+Links between pages are plain `<a>` (full page loads) on purpose: `home.js` runs once per document, so client-side navigation back to the homepage would leave it inert. After changes, test moving between pages with the site's own links, not only direct loads.
 
 ## Develop
 
