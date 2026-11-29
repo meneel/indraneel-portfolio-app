@@ -50,7 +50,7 @@ export const HIRE: Doc = {
   kicker: "Freelance AI engineer · Remote from India",
   h1: ["Hire a freelance ", "AI engineer"],
   lede:
-    "I'm Indraneel Dutta, an AI engineer in India. I design, build and ship production AI software for startups and businesses: agents, RAG assistants, automations and complete products. You work with me directly, from the first note to deployment.",
+    "I’m Indraneel Dutta, an AI engineer in India. I design, build and ship production AI software for startups and businesses: agents, RAG assistants, automations and complete products. You work with me directly, from the first note to deployment.",
   facts: [
     ["4+ yrs", "shipping AI to production"],
     ["100+", "analyst roles automated"],
@@ -143,7 +143,7 @@ export const SERVICES: Doc[] = [
           "That is how the report platform I led works: it maps source documents against a table of contents and hands each section to its own writer agent with the right reference material, then validates chapter by chapter.",
         ],
       },
-      { h: "Proof", p: ["100+ analysts' work replaced by the multi-agent platform I led. It writes 3,000–4,000-page audit reports and runs in production at two large audit firms, after penetration testing."], list: [work.report] },
+      { h: "Proof", p: ["100+ analysts’ work replaced by the multi-agent platform I led. It writes 3,000–4,000-page audit reports and runs in production at two large audit firms, after penetration testing."], list: [work.report] },
     ],
     next: [svc.rag, svc.hire],
   },
@@ -451,7 +451,7 @@ export const ARTICLE: Doc = {
       table: [
         ["Piece", "What it does"],
         ["Heroic Games Launcher", "Front end: launches the .exe with per-game Wine settings"],
-        ["Wine runners (Heroic's Wine Manager, or Gcenx's macOS Wine builds)", "Run the Windows executable"],
+        ["Wine runners (Heroic’s Wine Manager, or Gcenx’s macOS Wine builds)", "Run the Windows executable"],
         ["DXVK, DXMT, Game Porting Toolkit (D3DMetal)", "Translate Direct3D to Metal"],
         ["Wine prefixes", "One fake Windows install per game or runner"],
         ["MacStereoFix", "Fixes quiet dialogue in 5.1 games"],
@@ -464,20 +464,20 @@ export const ARTICLE: Doc = {
         "DXVK needs a runner that ships MoltenVK. Never pair DXVK with GPTK: GPTK has no Vulkan, so the game fails with “Adapter is not a DXVK adapter”. With GPTK, turn DXVK off and use its built-in D3DMetal.",
         "Flicker on foliage or shadows that no in-game setting fixes comes from the double translation itself. Switch to DXMT, which goes D3D11 → Metal directly.",
         "A game that queries the AMD display library and aborts (unimplemented function atiadlxx.dll): set WINEDLLOVERRIDES=atiadlxx=;atiadlxy= to disable those DLLs. Common in Ubisoft games.",
-        "A mainline Wine build (devel or staging) needs its own fresh prefix; a CrossOver-made prefix aborts on ntdll.__wine_unix_call. Copy DXVK's d3d11.dll, dxgi.dll and d3d10core.dll into its system32.",
+        "A mainline Wine build (devel or staging) needs its own fresh prefix; a CrossOver-made prefix aborts on ntdll.__wine_unix_call. Copy DXVK’s d3d11.dll, dxgi.dll and d3d10core.dll into its system32.",
         "Old mainline builds (11.0 and earlier) crash with “mmap() Cannot allocate memory” under Rosetta. 11.10 fixed this.",
         "WhiskyWine 7.7 and Wine-Devel 11.10 need esync only (msync off). CrossOver 23.7.1 is fine with both.",
         "ROSETTA_ADVERTISE_AVX=1 helps some x86 games run; it is a compatibility switch, not a speed boost.",
-        "On a fanless Mac, cap the frame rate below what the machine can sustain (30–48). Uncapped, frames swing as the chip throttles after 15–20 minutes.",
+        "On a fanless Mac, cap the frame rate below what the machine can sustain (with DXVK, DXVK_FRAME_RATE between 30 and 48). Uncapped, frame rates swing as the chip throttles after 15–20 minutes.",
         "Shader injectors (ReShade, SweetFX, 3Dmigoto) fail on Wine with dxvk-macOS 1.10.3. Config edits, texture packs, dxvk.conf and settings-patching ASI mods do work.",
-        "Games whose builds include EasyAntiCheat do not run on macOS Wine: EAC's Wine support exists only for Linux and Proton.",
+        "Games whose builds include EasyAntiCheat do not run on macOS Wine: EAC’s Wine support exists only for Linux and Proton.",
       ],
     },
     {
       h: "Recipe: building a DXMT runner for Heroic",
       p: [
-        "Heroic 2.22 downloads DXMT but never pairs it with a Wine build. Copy a Wine-Staging runner, overwrite d3d10core, d3d11, dxgi and winemetal DLLs (x86_64 and i386) and winemetal.so with DXMT's, and append -DXMT to the version strings in the copy's Info.plist. Point the game at that runner with DXVK auto-install off.",
-        "Then delete DXVK's d3d11.dll, dxgi.dll and d3d10core.dll from the prefix's system32 and syswow64. Otherwise the native,builtin override order loads DXVK and DXMT never runs.",
+        "Heroic 2.22 downloads DXMT but never pairs it with a Wine build. Copy a Wine-Staging runner, overwrite d3d10core, d3d11, dxgi and winemetal DLLs (x86_64 and i386) and winemetal.so with DXMT’s, and append -DXMT to the version strings in the copy’s Info.plist. Point the game at that runner with DXVK auto-install off.",
+        "Then delete DXVK’s d3d11.dll, dxgi.dll and d3d10core.dll from the prefix’s system32 and syswow64. Otherwise the native,builtin override order loads DXVK and DXMT never runs.",
       ],
       code: `W=~/Library/Application\\ Support/heroic/tools/wine
 cp -R "$W/Wine-Staging-macOS-latest" "$W/Wine-Staging-macOS-latest-DXMT"
@@ -486,7 +486,7 @@ cp -R "$W/Wine-Staging-macOS-latest" "$W/Wine-Staging-macOS-latest-DXMT"
     },
     {
       h: "Recipe: testing a runner without Heroic",
-      p: ["This reproduces Heroic's launch environment, which is the fastest way to test a new runner or prefix. A growing <Game>.dxvk-cache file next to the exe means the game is actually rendering."],
+      p: ["This reproduces Heroic’s launch environment, which is the fastest way to test a new runner or prefix. A growing <Game>.dxvk-cache file next to the exe means the game is actually rendering."],
       code: `WINEPREFIX=~/Games/Heroic/Prefixes/<prefix> WINEESYNC=1 WINEMSYNC=0 \\
 WINEDLLOVERRIDES="atiadlxx=;atiadlxy=;d3d11=n,b;dxgi=n,b" \\
   "<runner>/bin/wine" "<game>/bin/Game.exe"`,
@@ -495,7 +495,7 @@ WINEDLLOVERRIDES="atiadlxx=;atiadlxy=;d3d11=n,b;dxgi=n,b" \\
       h: "What ran, and how",
       table: [
         ["Game", "Runner and renderer", "Result"],
-        ["Assassin's Creed IV Black Flag", "CrossOver 23.7.1 + DXVK, later DXMT at a flat 30 fps", "Played, modded"],
+        ["Assassin’s Creed IV Black Flag", "CrossOver 23.7.1 + DXVK, later DXMT at a flat 30 fps", "Played, modded"],
         ["Mafia: Definitive Edition", "CrossOver 23.7.1 + DXVK, launched outside Heroic", "Played"],
         ["Far Cry 4", "Wine-Staging + DXMT (fixed the flicker)", "Played"],
         ["The Witcher 3 (next-gen, DX12)", "GPTK 3.0 (D3DMetal) + a FidelityFX proxy DLL", "Locked 30 fps on High with SSR off"],
@@ -504,8 +504,8 @@ WINEDLLOVERRIDES="atiadlxx=;atiadlxy=;d3d11=n,b;dxgi=n,b" \\
     {
       h: "Per-game fixes worth knowing",
       list: [
-        "Heroic's virtual desktop can hang some games at swapchain creation (0% CPU). Mafia only starts when launched directly with a script.",
-        "Far Cry 4: TXAA → SMAA fixed only the foliage flicker; DXMT fixed shadows and trees. MouseWarpOverride=force stops the camera stopping at the screen edge.",
+        "Heroic’s virtual desktop can hang some games at swapchain creation (0% CPU). Mafia only starts when launched directly with a script.",
+        "Far Cry 4: TXAA → SMAA fixed only the foliage flicker; DXMT fixed shadows and trees. MouseWarpOverride=force keeps the camera from stopping at the screen edge.",
         "Far Cry 4 on an external monitor whose EDID says “TV”: set SafeFrameAreaWidth and SafeFrameAreaHeight to 1 in GamerProfile.xml to remove the overscan crop.",
         "AC IV rewrites its graphics config on exit; lock it with chmod 444 after editing.",
         "The Witcher 3 DX12: GPTK 4.0 beta 3 fails with “dxgi.dll failed to initialize” on current Wine hosts; GPTK 3.0 works. HairWorks crashes D3DMetal, so keep it off.",

@@ -635,3 +635,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
 .sub .glance dt{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .sub .glance dd{margin:6px 0 0;font-size:15.5px;line-height:1.45;color:var(--text)}
 .sub .facts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}@media (max-width:520px){.sub .facts li:last-child:nth-child(odd){grid-column:1/-1}}
+/* write-up chain stays on one line on narrow phones */
+@media (max-width:440px){.chain{flex-wrap:nowrap;gap:4px}.chain .chip{padding:5px 5px;font-size:11px}}
+/* write-up tables: words never break mid-word; a wide table scrolls inside its own box */
+.sub td{overflow-wrap:normal}.sub table{min-width:520px}
+/* subpage menu: four short links fit from tablet width */
+@media (min-width:700px){.solo .nav{display:flex}}
+/* header links: stronger than the muted grey so they hold contrast over dark images under the glass */
+.top .nav a{color:var(--body)}

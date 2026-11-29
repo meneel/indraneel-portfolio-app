@@ -1,7 +1,7 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- full page loads on purpose: the homepage is static HTML whose /home.js runs once per document */
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import Link from "next/link";
 import type { Doc, Item } from "./content";
 import { SITE, SITE_URL } from "./site";
 
@@ -9,7 +9,8 @@ import { SITE, SITE_URL } from "./site";
 const home = readFileSync(path.join(process.cwd(), "src/app/home.html"), "utf8");
 const contact = home.slice(home.indexOf('<section class="contact"'), home.indexOf("</section>", home.indexOf('<section class="contact"')) + 10);
 
-// Theme toggle for subpages (the homepage's home.js does the same job there).
+// Theme toggle for subpages (the homepage's home.js does the same job there). Links between pages are plain
+// <a> on purpose: full page loads, so this script and the homepage's /home.js always run.
 const themeScript = `document.documentElement.classList.add('js');(function(){var r=document.documentElement,b=document.getElementById('theme');function l(){b.setAttribute('aria-label','Switch to '+(r.getAttribute('data-theme')==='light'?'dark':'light')+' theme')}l();b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',t);try{localStorage.setItem('theme',t)}catch(e){}l()})})()`;
 
 const shareImage = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Indraneel Dutta, AI engineer: portrait made of tiles above his name" };
@@ -31,6 +32,7 @@ function jsonLd(d: Doc) {
   const section = d.kind === "service" ? "Services" : d.kind === "case" ? "Work" : d.kind === "article" ? "Writing" : null;
   const crumbs = [{ name: SITE.name, item: SITE_URL }, ...(section ? [{ name: section, item: `${SITE_URL}/#${section === "Work" ? "work" : section === "Services" ? "services" : "independent"}` }] : []), { name: d.h1.join(""), item: url }];
   const graph: object[] = [
+    { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE.name, url: SITE_URL },
     { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, ...c })) },
   ];
   if (d.kind === "service") graph.push({ "@type": "Service", name: d.h1.join(""), description: d.description, url, provider: person, areaServed: "Worldwide", serviceType: d.h1.join("") });
@@ -42,7 +44,7 @@ function jsonLd(d: Doc) {
 }
 
 function Li({ it }: { it: Item }) {
-  return typeof it === "string" ? <li>{it}</li> : <li><Link href={it.href} className="lnk">{it.text} <span className="ar" aria-hidden="true">→</span></Link></li>;
+  return typeof it === "string" ? <li>{it}</li> : <li><a href={it.href} className="lnk">{it.text} <span className="ar" aria-hidden="true">→</span></a></li>;
 }
 
 export function DocPage({ d }: { d: Doc }) {
@@ -51,15 +53,15 @@ export function DocPage({ d }: { d: Doc }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(d)).replace(/</g, "\\u003c") }} />
       <header className="top scrolled solo">
         <div className="wrap">
-          <Link href="/" className="logo" aria-label="id. Indraneel Dutta, home">id<i></i></Link>
+          <a href="/" className="logo" aria-label="id. Indraneel Dutta, home">id<i></i></a>
           <nav className="nav" aria-label="Site">
-            <Link href="/#work">Work</Link>
-            <Link href="/#services">Services</Link>
-            <Link href="/hire-freelance-ai-engineer">Hire me</Link>
-            <Link href="/#contact">Contact</Link>
+            <a href="/#work">Work</a>
+            <a href="/#services">Services</a>
+            <a href="/hire-freelance-ai-engineer">Hire me</a>
+            <a href="/#contact">Contact</a>
           </nav>
           <div className="end">
-            <Link href="#contact" className="pill"><span className="dot"></span>Available for freelance</Link>
+            <a href="#contact" className="pill"><span className="dot"></span>Available for freelance</a>
             <button type="button" className="tgl" id="theme" aria-label="Switch theme">
               <svg className="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
               <svg className="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>
@@ -68,7 +70,7 @@ export function DocPage({ d }: { d: Doc }) {
         </div>
       </header>
       <main className="wrap sub">
-        <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden="true">/</span> <span>{d.h1.join("")}</span></nav>
+        <nav className="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>{d.h1.join("")}</span></nav>
         <p className="kick">{d.kicker}</p>
         <h1>{d.h1[0]}<em className="serif acc">{d.h1[1]}</em></h1>
         <p className="lede">{d.lede}</p>
@@ -101,7 +103,7 @@ export function DocPage({ d }: { d: Doc }) {
           </section>
         )}
         <div dangerouslySetInnerHTML={{ __html: contact }} />
-        <footer><span>Indraneel Dutta · AI Engineer · India</span><Link href="/">Back to the homepage ↑</Link></footer>
+        <footer><span>Indraneel Dutta · AI Engineer · India</span><a href="/">Back to the homepage ↑</a></footer>
       </main>
       <script dangerouslySetInnerHTML={{ __html: themeScript }} />
     </>
