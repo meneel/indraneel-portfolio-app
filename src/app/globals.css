@@ -638,8 +638,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
 /* write-up chain stays on one line on narrow phones */
 @media (max-width:440px){.chain{flex-wrap:nowrap;gap:4px}.chain .chip{padding:5px 5px;font-size:11px}}
 /* write-up tables: words never break mid-word; a wide table scrolls inside its own box */
-.sub td{overflow-wrap:normal}.sub table{min-width:520px}
+.sub td{overflow-wrap:normal}.sub table:has(th:nth-child(3)){min-width:520px} /* only three-column tables need to scroll */
 /* subpage menu: four short links fit from tablet width */
 @media (min-width:700px){.solo .nav{display:flex}}
 /* header links: stronger than the muted grey so they hold contrast over dark images under the glass */
 .top .nav a{color:var(--body)}
+
+/* header labels hold contrast on glass too */
+.top .meta span{color:var(--body);opacity:.8}
