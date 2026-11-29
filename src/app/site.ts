@@ -11,6 +11,8 @@ export const SITE = {
     linkedin: "https://www.linkedin.com/in/meneel/",
     github: "https://github.com/meneel",
     instagram: "https://www.instagram.com/iindraneel.dutta_/",
+    medium: "https://medium.com/@meneel0312",
+    dsPortfolio: "https://www.datascienceportfol.io/meneel",
   },
   email: "meneel2000@outlook.com",
 };

@@ -21,6 +21,21 @@ Site: [indraneeldutta.com](https://www.indraneeldutta.com)
 - Cue (experiment, macOS): voice control using Deepgram, the Accessibility tree and TypeSafe's Jev.
 - Lumen (in design), LifeOS (research), and a write-up on running DirectX 11 games on Apple Silicon.
 
+## Pages
+- [Hire a freelance AI engineer](https://www.indraneeldutta.com/hire-freelance-ai-engineer): what to hire me for, how a project runs, ways to work together.
+- [AI agent development](https://www.indraneeldutta.com/services/ai-agent-development)
+- [RAG development](https://www.indraneeldutta.com/services/rag-development)
+- [AI integration into existing software](https://www.indraneeldutta.com/services/ai-integration)
+- [Full product development](https://www.indraneeldutta.com/services/full-product-development)
+- [Case study: multi-agent audit report generation](https://www.indraneeldutta.com/work/report-generation-platform)
+- [Case study: AlfaTRx biopharma analytics (NL-SQL, RAG)](https://www.indraneeldutta.com/work/alfatrx-biopharma-analytics)
+- [Case study: Care-Easy clinical AI backend](https://www.indraneeldutta.com/work/care-easy-clinical-ai)
+- [Case study: aiaccountant.com transaction categorisation](https://www.indraneeldutta.com/work/aiaccountant-transaction-categorisation)
+- [Write-up: Windows games on Apple Silicon (Heroic, Wine, DXVK, DXMT)](https://www.indraneeldutta.com/writing/windows-games-on-apple-silicon)
+- [Medium: The rise of Buy Now, Pay Later (BNPL)](https://medium.com/@meneel0312/the-rise-of-buy-now-pay-later-bnpl-01c26dcc83a6)
+- [Medium: Traditional banks vs fintech](https://medium.com/@meneel0312/traditional-banks-vs-fintech-0edfbb220b6e)
+- [Data science portfolio](https://www.datascienceportfol.io/meneel): earlier projects in credit-risk analysis, EDA and hypothesis testing.
+
 ## Experience
 - AI Engineer, Greychain AI (Jan 2026 – present, remote)
 - AI/ML Engineer, Anervea.AI (Jun–Dec 2025, Pune)
@@ -36,3 +51,4 @@ Site: [indraneeldutta.com](https://www.indraneeldutta.com)
 - [LinkedIn](https://www.linkedin.com/in/meneel/)
 - [GitHub](https://github.com/meneel)
 - [Instagram](https://www.instagram.com/iindraneel.dutta_/)
+- [Medium](https://medium.com/@meneel0312)

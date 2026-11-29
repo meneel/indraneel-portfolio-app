@@ -48,8 +48,11 @@ em.serif,.serif{font-family:var(--serif);font-style:italic;font-weight:400;lette
 
 html{background:var(--bg)}
 /* header: one thin meta row. Fixed, clear over the hero, frosted once the page scrolls */
-.top{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(var(--hero-c),.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:background-color .4s,border-color .4s}
-.js .top:not(.scrolled){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent}
+/* Apple-style glass: translucent tint, heavy blur with boosted saturation, a hairline edge and a top highlight */
+.top{--hi:.07;position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(var(--hero-c),.58);backdrop-filter:blur(16px) saturate(1.8);border-bottom:1px solid rgba(var(--fg),.1);box-shadow:inset 0 1px 0 rgba(255,255,255,var(--hi)),0 10px 30px -18px rgba(0,0,0,.55);transition:background-color .4s,border-color .4s,box-shadow .4s}
+:root[data-theme="light"] .top{--hi:.65;background:rgba(var(--hero-c),.62);box-shadow:inset 0 1px 0 rgba(255,255,255,var(--hi)),0 10px 30px -20px rgba(80,60,30,.35)}
+.lg .top{backdrop-filter:url(#lg)} /* Chrome cannot chain url() with blur(); the filter does blur and saturation itself */
+.js .top:not(.scrolled){background:transparent;backdrop-filter:none;border-color:transparent;box-shadow:none}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px;min-height:64px}
 @media (max-width:699px){.top{padding-top:calc(14px + env(safe-area-inset-top))}}
 .logo{display:flex;align-items:flex-end;gap:3px;font-size:24px;font-weight:700;letter-spacing:-.04em;line-height:1}
@@ -75,6 +78,9 @@ html{background:var(--bg)}
 
 .tgl{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--s2);color:var(--text);transition:background-color .3s}
 .tgl:hover{background:var(--s3)}
+/* the header's pill and toggle are small glass lenses too, also over the hero before the bar appears */
+.top .pill,.top .tgl{background:rgba(var(--fg),.08);box-shadow:inset 0 0 0 1px rgba(var(--fg),.12),inset 0 1px 0 rgba(255,255,255,var(--hi));backdrop-filter:blur(16px) saturate(1.6)}
+.top .pill:hover,.top .tgl:hover{background:rgba(var(--fg),.15)}
 .tgl svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme="light"] .tgl .sun,:root:not([data-theme="light"]) .tgl .moon,html:not(.js) .tgl{display:none}
 .top .end{display:flex;align-items:center;gap:8px}
@@ -95,7 +101,7 @@ html:not(.js) .hero{background:var(--hero) radial-gradient(rgba(var(--fg),.1) 1p
 .lede{max-width:43ch;font-size:clamp(15.5px,1.2vw,18px);line-height:1.5;color:var(--body)}
 .lede b{font-weight:500;color:var(--text)}
 /* sits above the giant name: the italic "Dutta" glyph box reaches up over this row and was swallowing clicks */
-.explore{position:relative;z-index:2;display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 8px 0 24px;border:1px solid rgba(var(--fg),.3);border-radius:999px;background:rgba(var(--hero-c),.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:15px;white-space:nowrap;transition:border-color .3s,background-color .3s}
+.explore{position:relative;z-index:2;display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 8px 0 24px;border:1px solid rgba(var(--fg),.3);border-radius:999px;background:rgba(var(--hero-c),.55);backdrop-filter:blur(8px);font-size:15px;white-space:nowrap;transition:border-color .3s,background-color .3s}
 .explore i{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on);font-style:normal;font-size:17px;transition:transform .45s var(--e)}
 .explore:hover{border-color:var(--acc);background:rgba(var(--hero-c),.8)}
 .explore:hover i{transform:translateY(3px)}
@@ -580,3 +586,52 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
 
 /* the case stamp lands with a scale-in; keep it from widening the page while it animates */
 #work{overflow-x:clip}
+
+/* subpages: hire, services, case studies, write-up (DocPage.tsx) */
+.sub{padding-top:calc(112px + env(safe-area-inset-top))}
+.sub .crumbs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.sub .crumbs a{text-decoration:underline;text-underline-offset:3px}
+.sub h1{max-width:16ch;margin-top:14px;font-size:clamp(42px,7vw,96px);line-height:.98;letter-spacing:-.045em;font-weight:700}
+.sub h1 em{font-size:1.06em}
+.sub .lede{max-width:56ch;margin-top:clamp(18px,2.4vw,28px);font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--body)}
+.sub .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;margin-top:clamp(28px,4vw,48px);background:var(--line);border:1px solid var(--line)}
+.sub .facts li{display:flex;flex-direction:column;gap:6px;padding:20px 18px;background:var(--bg)}
+.sub .facts b{font-size:clamp(28px,3.2vw,44px);line-height:1;letter-spacing:-.04em;font-weight:700;color:var(--acc)}
+.sub .facts span{font-size:14.5px;line-height:1.35;color:var(--body)}
+.sub .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.sub .tags li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.sub .blk{max-width:74ch;margin-top:clamp(44px,6vw,72px)}
+.sub .blk h2{margin-bottom:16px;font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.03em;font-weight:700}
+.sub .blk p{margin-top:12px;color:var(--body)}
+.sub .blk h3{font-size:18px;font-weight:600;line-height:1.35}
+.sub .qa{padding:18px 0;border-top:1px solid var(--line)}
+.sub .qa p{margin-top:6px}
+.sub .ticks,.sub .steps{display:grid;gap:10px;margin-top:14px}
+.sub .ticks li{position:relative;padding-left:22px;color:var(--body)}
+.sub .ticks li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--acc)}
+.sub .ticks .lnk{display:inline;border-bottom:0;box-shadow:inset 0 -2px var(--acc);font-size:inherit}
+.sub .steps{counter-reset:s;list-style:none;padding:0}
+.sub .steps li{position:relative;padding-left:44px;counter-increment:s;color:var(--body)}
+.sub .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.15em;font-family:var(--mono);font-size:13px;color:var(--acc)}
+.sub .tbl{overflow-x:auto;margin-top:14px;border:1px solid var(--line)}
+.sub table{width:100%;border-collapse:collapse;font-size:15px}
+.sub th,.sub td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.sub th{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--mute);background:var(--s1)}
+.sub tr:last-child td{border-bottom:0}
+.sub pre{overflow-x:auto;margin-top:14px;padding:16px 18px;background:var(--well);border:1px solid var(--line);font-family:var(--mono);font-size:13px;line-height:1.6}
+.sub .contact{margin-top:clamp(64px,8vw,112px)}
+.o-more{justify-self:start;font-size:15px}
+/* crawlable links to every subpage, above the footer */
+.sitemap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 32px;margin-top:clamp(48px,6vw,80px);padding-top:32px;border-top:1px solid var(--line)}
+.sitemap div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.sitemap .label{margin-bottom:8px}
+.sitemap a{padding:6px 0;font-size:15px;color:var(--body);transition:color .3s}
+.sitemap a:hover{color:var(--acc)}
+.sub h1,.sub p,.sub li,.sub td{overflow-wrap:anywhere} /* long config names and env vars wrap on phones */
+.solo .nav{margin-left:auto;margin-right:12px}
+/* legibility over dark or busy content under the glass (vibrancy): a soft halo in the bar colour behind header text */
+.top .nav a,.top .meta,.top .logo{text-shadow:0 0 10px rgba(var(--hero-c),.95),0 0 3px rgba(var(--hero-c),.8)}
+.sub .glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px;margin-top:clamp(24px,3vw,36px);padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sub .glance dt{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.sub .glance dd{margin:6px 0 0;font-size:15.5px;line-height:1.45;color:var(--text)}
+.sub .facts{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}@media (max-width:520px){.sub .facts li:last-child:nth-child(odd){grid-column:1/-1}}

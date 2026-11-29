@@ -18,6 +18,7 @@ const person = {
   description: SITE.description,
   email: `mailto:${SITE.email}`,
   address: { "@type": "PostalAddress", addressCountry: "IN" },
+  knowsLanguage: ["English", "Hindi", "Bengali"],
   worksFor: { "@type": "Organization", name: "Greychain AI" },
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: "Woolf", description: "MSc Computer Science, AI & Machine Learning (2023–2026)" },
@@ -35,7 +36,7 @@ const person = {
     "AWS",
     "Python",
   ],
-  sameAs: [SITE.links.linkedin, SITE.links.github, SITE.links.instagram],
+  sameAs: [SITE.links.linkedin, SITE.links.github, SITE.links.instagram, SITE.links.medium, SITE.links.dsPortfolio],
   makesOffer: [
     ["AI agents and automation", "Multi-agent workflows and tool-using agents that take real tasks end to end."],
     ["RAG and knowledge assistants", "Chat and search over documents and databases that answer with sources (RAG, semantic search, NL-SQL)."],
