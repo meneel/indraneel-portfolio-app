@@ -1,0 +1,11 @@
+.resume{max-width:900px;margin:0 auto;padding:32px 28px 64px;color:var(--body);font-family:var(--sans);line-height:1.6}
+.back{margin-bottom:40px}
+.actions{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:20px}
+.back a,.actions a{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 12px}
+.download{background:var(--s2);border:1px solid var(--acc);border-radius:8px}
+.resume a{color:var(--acc);text-decoration:underline;text-underline-offset:4px}
+.resume a:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.resume h1{font-size:clamp(32px,6vw,52px);line-height:1.1;margin:12px 0 20px;letter-spacing:-.03em}
+.resume p{margin:8px 0}
+@media(max-width:480px){.resume{padding:20px 20px 40px}.back{margin-bottom:28px}.back a,.actions a{font-size:14px}}

@@ -1,13 +1,15 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- full page loads on purpose: the homepage is static HTML whose /home.js runs once per document */
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import type { Metadata } from "next";
 import type { Doc, Item } from "./content";
+import { readHomeMarkup } from "./home-markup";
 import { SITE, SITE_URL } from "./site";
 
 // The contact block is reused verbatim from the homepage so the two never drift.
-const home = readFileSync(path.join(process.cwd(), "src/app/home.html"), "utf8");
-const contact = home.slice(home.indexOf('<section class="contact"'), home.indexOf("</section>", home.indexOf('<section class="contact"')) + 10);
+function contactBlock() {
+  const home = readHomeMarkup();
+  const start = home.indexOf('<section class="contact"');
+  return home.slice(start, home.indexOf("</section>", start) + "</section>".length);
+}
 
 // Theme toggle for subpages (the homepage's home.js does the same job there). Links between pages are plain
 // <a> on purpose: full page loads, so this script and the homepage's /home.js always run.
@@ -77,6 +79,18 @@ export function DocPage({ d }: { d: Doc }) {
         {d.glance && <dl className="glance">{d.glance.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
         {d.facts && <ul className="facts">{d.facts.map(([v, l]) => <li key={l}><b>{v}</b><span>{l}</span></li>)}</ul>}
         {d.stack && <ul className="tags">{d.stack.map((s) => <li key={s}>{s}</li>)}</ul>}
+        {d.kind === "hire" && (
+          <section className="blk" id="document-ai-pilot">
+            <p className="kick">Paid pilot · Document AI</p>
+            <h2>I fix document AI that works in demos but fails on real files.</h2>
+            <p>We focus on one workflow and 20 representative, approved examples. I diagnose where it fails, fix the highest-impact issue, and hand over a before-and-after test set your team can rerun.</p>
+            <p>Available remotely for 10–15 hours per week, evenings and weekends IST. Tell me about the problem first; please don’t send client files in your first message.</p>
+            <div className="e-acts">
+              <a className="btn" href={'mailto:meneel2000@outlook.com?subject=Document%20AI%20pilot&body=' + encodeURIComponent('Failing workflow: \n\nStack: \n\nWhat a good result would look like: ')}>Tell me what’s breaking <span aria-hidden="true">→</span></a>
+              <a className="lnk" href="/work/alfatrx-biopharma-analytics">See AlfaTRx case study <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+        )}
         {d.blocks.map((b) => (
           <section key={b.h} className="blk">
             <h2>{b.h}</h2>
@@ -102,7 +116,7 @@ export function DocPage({ d }: { d: Doc }) {
             <ul className="ticks">{d.next.map((it) => <Li key={it.href} it={it} />)}</ul>
           </section>
         )}
-        <div dangerouslySetInnerHTML={{ __html: contact }} />
+        <div dangerouslySetInnerHTML={{ __html: contactBlock() }} />
         <footer><span>Indraneel Dutta · AI Engineer · India</span><a href="/">Back to the homepage ↑</a></footer>
       </main>
       <script dangerouslySetInnerHTML={{ __html: themeScript }} />

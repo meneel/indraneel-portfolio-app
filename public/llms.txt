@@ -1,6 +1,6 @@
 # Indraneel Dutta
 
-> Freelance AI engineer based in India. Builds and ships clean, production-grade AI software for startups and businesses: AI agents and automation, RAG and knowledge assistants, AI features inside existing software, and full web or mobile products. 4+ years of production AI work; currently AI Engineer at Greychain AI. Also open to the right full-time remote role.
+> Applied AI engineer based in India. Builds and ships production AI software: AI agents and automation, RAG and knowledge assistants, AI features inside existing software, and full web or mobile products. 4+ years across software engineering and data science; currently AI Engineer at Greychain AI. Also open to the right full-time remote role.
 
 ## Hire me
 - Engagements: fixed-scope projects, monthly retainers, hourly or contract work, and full product builds. Remote, from India.
@@ -10,10 +10,10 @@
 Site: [indraneeldutta.com](https://www.indraneeldutta.com)
 
 ## Selected work (in production)
-- Enterprise Report Generation Platform (Greychain AI, 2026–present): lead engineer on a multi-agent system that writes 3,000–4,000-page audit reports from SharePoint documents, with chapter-level validation. Automates work that took teams of 100+ analysts and cuts multi-month report cycles to weeks; live with two large audit firms after penetration testing.
-- AlfaTRx — Biopharma Intelligence (Anervea.AI, 2025): plain-English analytics over biopharma data with NL-SQL, RAG and semantic search, answers streamed with generated charts. ~40% faster insight delivery.
+- Enterprise Report Generation Platform (Greychain AI, 2026–present): lead engineer on a multi-agent system that writes 3,000–4,000-page audit reports from SharePoint documents, with chapter-level validation. Automates document-based report drafting and cuts multi-month report cycles to weeks; live with two large audit firms after penetration testing.
+- AlfaTRx — Biopharma Intelligence (Anervea.AI, 2025): plain-English analytics over biopharma data with NL-SQL, RAG and semantic search, answers streamed with generated charts.
 - Care-Easy — Doctor's AI Companion (Anervea.AI, 2025): backend turning prescriptions, diagnostics and clinical notes into patient summaries and diet plans. 60–70% less manual reporting.
-- aiaccountant.com — Financial Automation (Karbon Card, 2024–2025): event-driven transaction categorisation with generative AI and RAG on AWS ETL pipelines. 90% categorisation accuracy, 50× faster and cheaper.
+- aiaccountant.com — Financial Automation (Karbon Card, 2024–2025): event-driven transaction categorisation with generative AI and RAG on AWS ETL pipelines. Built with automated testing and monitoring; measurement details are unavailable.
 
 ## Independent work
 - Eddy (in development, Android): brings saved links, screenshots and voice notes back at the moment they are useful.

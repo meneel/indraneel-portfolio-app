@@ -1,20 +1,17 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import Script from "next/script";
+import { readHomeMarkup } from "./home-markup";
 import { SITE, SITE_URL } from "./site";
 
 // The page is the approved design prototype, rendered on the server as plain HTML so crawlers and
 // answer engines read every word without running JavaScript. /home.js adds the interactions afterwards.
 // ponytail: markup lives in home.html, not JSX; split into components if the page starts needing data.
-const markup = readFileSync(path.join(process.cwd(), "src/app/home.html"), "utf8");
-
 const person = {
   "@type": "Person",
   "@id": `${SITE_URL}/#person`,
   name: SITE.name,
   url: SITE_URL,
   image: `${SITE_URL}/images/portrait.jpg`,
-  jobTitle: "Freelance AI Engineer",
+  jobTitle: "Applied AI Engineer",
   description: SITE.description,
   email: `mailto:${SITE.email}`,
   address: { "@type": "PostalAddress", addressCountry: "IN" },
@@ -117,7 +114,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: markup }} />
+      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: readHomeMarkup() }} />
       <Script src="/home.js" strategy="afterInteractive" />
     </>
   );

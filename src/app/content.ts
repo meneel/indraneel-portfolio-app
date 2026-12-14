@@ -53,9 +53,9 @@ export const HIRE: Doc = {
     "I’m Indraneel Dutta, an AI engineer in India. I design, build and ship production AI software for startups and businesses: agents, RAG assistants, automations and complete products. You work with me directly, from the first note to deployment.",
   facts: [
     ["4+ yrs", "shipping AI to production"],
-    ["100+", "analysts’ work automated"],
+    ["Reports", "document-based drafting"],
     ["2", "large audit firms in production"],
-    ["~40%", "faster insight delivery (AlfaTRx)"],
+    ["AlfaTRx", "biopharma analytics"],
   ],
   blocks: [
     {
@@ -143,7 +143,7 @@ export const SERVICES: Doc[] = [
           "That is how the report platform I led works: it maps source documents against a table of contents and hands each section to its own writer agent with the right reference material, then validates chapter by chapter.",
         ],
       },
-      { h: "Proof", p: ["100+ analysts’ manual work, automated by the multi-agent platform I led. It writes 3,000–4,000-page audit reports and runs in production at two large audit firms, after penetration testing."], list: [work.report] },
+      { h: "Proof", p: ["Document-based report drafting automated by the multi-agent platform I led. It writes 3,000–4,000-page audit reports and runs in production at two large audit firms, after penetration testing."], list: [work.report] },
     ],
     next: [svc.rag, svc.hire],
   },
@@ -183,7 +183,7 @@ export const SERVICES: Doc[] = [
           "On AlfaTRx, biopharma teams ask their data questions in plain English; NL-SQL, RAG and semantic search run underneath, and answers stream back over websockets with generated charts.",
         ],
       },
-      { h: "Proof", p: ["~40% faster insight delivery for biopharma teams, who query their data in plain English instead of waiting on an analyst."], list: [work.alfatrx, work.report] },
+      { h: "Proof", p: ["Biopharma teams can ask questions in plain English across structured data and documents."], list: [work.alfatrx, work.report] },
     ],
     next: [svc.agents, svc.hire],
   },
@@ -223,7 +223,7 @@ export const SERVICES: Doc[] = [
           "At Karbon Card, aiaccountant.com reads a transaction and knows what it is: generative AI and RAG for categorisation and merchant understanding, on AWS ETL pipelines that turn raw Amazon and Walmart data into structure. At Anervea.AI, NLP and LLM pipelines turn prescriptions, diagnostics and clinical notes into summaries patients can follow.",
         ],
       },
-      { h: "Proof", p: ["90% categorisation accuracy on aiaccountant.com, 50× faster and cheaper. Automated Forex workflows also added ₹2.9 Cr in GTV."], list: [work.aiacc, work.care] },
+      { h: "Proof", p: ["Transaction categorisation and merchant understanding on aiaccountant.com. Automated Forex workflows also added ₹2.9 Cr in GTV."], list: [work.aiacc, work.care] },
     ],
     next: [svc.product, svc.hire],
   },
@@ -275,11 +275,11 @@ export const CASES: Doc[] = [
     kind: "case",
     title: "Multi-Agent Audit Report Generation: Case Study",
     description:
-      "A multi-agent RAG platform that writes 3,000–4,000-page audit reports from SharePoint files, automating the work of 100+ analysts. Live at two audit firms.",
+      "A multi-agent RAG platform for audit reports from SharePoint files, with chapter validation and production deployment at two audit firms.",
     kicker: "Case study · Greychain AI · 2026 · Lead engineer",
     h1: ["Enterprise report ", "generation platform"],
     lede:
-      "A platform that writes 3,000–4,000-page audit reports on its own. It is in production with two large audit firms, after penetration testing.",
+      "I led the build of a platform that drafts 3,000–4,000-page audit reports from source documents. It checks each chapter against its sources and gives reviewers control over the final report. Two large audit firms use it in production.",
     glance: [
       ["For", "Audit practices of large firms (two in production)"],
       ["My role", "Lead engineer and core technical decision-maker"],
@@ -287,7 +287,7 @@ export const CASES: Doc[] = [
       ["Built with", "Python, FastAPI, multi-agent LLMs, RAG, SharePoint, Microsoft Graph"],
     ],
     facts: [
-      ["100+", "analysts’ work automated"],
+      ["Reports", "document-based drafting"],
       ["Weeks", "instead of multi-month cycles"],
       ["2", "large audit firms in production"],
     ],
@@ -295,7 +295,7 @@ export const CASES: Doc[] = [
     blocks: [
       {
         h: "The problem",
-        p: ["Audit reports of 3,000–4,000 pages were assembled by hand, by teams of 100+ analysts pulling material from document libraries. Each report took months."],
+        p: ["Audit reports were assembled by hand from material in document libraries, with report cycles taking months."],
       },
       {
         h: "What I built",
@@ -307,10 +307,11 @@ export const CASES: Doc[] = [
           "Production deployment with enterprise security controls, taken through penetration testing",
         ],
       },
+      { h: "Design and checks", p: ["I led the technical decisions, including assigning a writer agent to each section with its own references and instructions. Every chapter has a validation step; the production deployment also went through penetration testing."] },
       {
         h: "Results",
         list: [
-          "Automates work that took teams of 100+ analysts",
+          "Automates document-based report drafting",
           "Multi-month report cycles cut to weeks",
           "Live with two large audit firms after penetration testing",
         ],
@@ -327,7 +328,7 @@ export const CASES: Doc[] = [
     kind: "case",
     title: "AlfaTRx: NL-SQL and RAG Analytics Chatbot — Case Study",
     description:
-      "A chatbot that lets biopharma teams ask their data questions in plain English, using NL-SQL, RAG and semantic search. ~40% faster insight delivery.",
+      "A chatbot that lets biopharma teams ask data questions in plain English, using NL-SQL, RAG and semantic search.",
     kicker: "Case study · Anervea.AI · 2025 · Led end to end",
     h1: ["AlfaTRx: ", "biopharma intelligence"],
     lede:
@@ -339,7 +340,7 @@ export const CASES: Doc[] = [
       ["Built with", "LLMs, NL-SQL, RAG, semantic search, LangChain, websockets, Highcharts"],
     ],
     facts: [
-      ["~40%", "faster insight delivery"],
+      ["Data + documents", "queried in plain English"],
       ["Plain English", "instead of waiting on an analyst"],
     ],
     stack: ["NL-SQL", "RAG", "Semantic search", "LangChain", "Websockets", "Highcharts"],
@@ -354,9 +355,10 @@ export const CASES: Doc[] = [
           "UX decisions grounded in user-psychology research",
         ],
       },
-      { h: "Results", list: ["~40% faster insight delivery", "Higher adoption and engagement after the UX work"] },
+      { h: "Design and checks", p: ["I led development end to end, using NL-SQL for database questions and RAG with semantic search for document questions. The available project notes do not describe a repeatable evaluation."] },
+      { h: "Illustrative workflow", p: ["Synthetic example: a team member asks which assets entered phase 3 this quarter. The system turns the question into a database query and can present the returned numbers as a chart; for questions answered by documents, it uses RAG and semantic search. I led development end to end, including these retrieval, query and conversational components."] },
     ],
-    next: [svc.rag, svc.hire],
+    next: [{ text: "Discuss a paid document AI pilot", href: "/hire-freelance-ai-engineer#document-ai-pilot" }, svc.rag],
   },
   {
     path: "/work/care-easy-clinical-ai",
@@ -399,7 +401,7 @@ export const CASES: Doc[] = [
     kind: "case",
     title: "aiaccountant.com: AI Transaction Categorisation — Case Study",
     description:
-      "An event-driven platform using generative AI and RAG to categorise transactions and understand merchants, on AWS ETL pipelines. 90% accuracy, 50× faster.",
+      "An event-driven platform using generative AI and RAG for transaction categorisation and merchant understanding, on AWS data pipelines.",
     kicker: "Case study · Karbon Card · 2024–2025",
     h1: ["aiaccountant.com: ", "financial automation"],
     lede:
@@ -409,11 +411,6 @@ export const CASES: Doc[] = [
       ["My role", "Built the AI and data pipelines, and oversaw AWS deployment"],
       ["When", "February 2024–June 2025"],
       ["Built with", "Python, SQL, generative AI, RAG, AWS, event-driven architecture, CI/CD"],
-    ],
-    facts: [
-      ["90%", "categorisation accuracy"],
-      ["50×", "faster and cheaper"],
-      ["80%", "better merchant clarity"],
     ],
     stack: ["Generative AI", "RAG", "Event-driven", "AWS ETL", "CI/CD"],
     blocks: [
@@ -428,7 +425,7 @@ export const CASES: Doc[] = [
           "Delivered on AWS in a CI/CD setup with automated testing and monitoring",
         ],
       },
-      { h: "Results", list: ["90% categorisation accuracy", "50× faster and cheaper", "80% better merchant clarity", "50% better data quality and 30% fewer errors", "Separately at Karbon Card: ₹2.9 Cr GTV lift from automated Forex workflows, and ₹2L+ saved in API costs"] },
+      { h: "Design and checks", p: ["I built the AI and data pipelines and oversaw AWS deployment. Event-driven processing handles transactions as they arrive, while standardised formats bring the source data into one view. The deployment used automated testing and monitoring; the available notes do not describe the test coverage or measurement basis for the previous performance figures."] },
     ],
     next: [svc.integ, svc.hire],
   },
