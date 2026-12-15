@@ -6,7 +6,7 @@ export const SITE = {
   // Google shows ~60 characters of a title and ~155 of a description; keep the key terms inside that
   title: "Indraneel Dutta | Applied AI Engineer",
   description:
-    "Applied AI engineer building production systems for audit reporting, biopharma analytics and financial automation.",
+    "Applied AI engineer with 4+ years of experience. Engineering lead for Greychain’s Report Builder and former founding engineer at AI Accountant.",
   links: {
     linkedin: "https://www.linkedin.com/in/meneel/",
     github: "https://github.com/meneel",

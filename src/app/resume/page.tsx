@@ -6,9 +6,9 @@ const pdf = "/resume/indraneel-dutta-resume.pdf";
 
 export const metadata: Metadata = {
   title: "Résumé | Indraneel Dutta",
-  description: "View or download Indraneel Dutta’s résumé, dated 24 August 2026.",
+  description: "View or download Indraneel Dutta’s résumé, dated 15 December 2026.",
   alternates: { canonical: "/resume" },
-  openGraph: { title: "Résumé | Indraneel Dutta", description: "View or download the August 2026 résumé.", url: "/resume", type: "profile", images: ["/opengraph-image.jpg"] },
+  openGraph: { title: "Résumé | Indraneel Dutta", description: "View or download the December 2026 résumé.", url: "/resume", type: "profile", images: ["/opengraph-image.jpg"] },
 };
 
 export default function Resume() {
@@ -20,11 +20,11 @@ export default function Resume() {
       <header>
         <p className={styles.eyebrow}>Résumé</p>
         <h1>Indraneel Dutta</h1>
-        <p><time dateTime="2026-08-24">24 August 2026</time> · PDF · 2 pages</p>
+        <p><time dateTime="2026-12-15">15 December 2026</time> · PDF · 2 pages</p>
       </header>
       <nav className={styles.actions} aria-label="Résumé actions">
         <a href={pdf}>View PDF <span aria-hidden="true">↗</span></a>
-        <a className={styles.download} href={pdf} download="Indraneel-Dutta-Resume-2026-08-24.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+        <a className={styles.download} href={pdf} download="Indraneel-Dutta-Resume-2026-12-15.pdf">Download PDF <span aria-hidden="true">↓</span></a>
       </nav>
     </main>
   );

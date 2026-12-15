@@ -220,7 +220,7 @@ export const SERVICES: Doc[] = [
         h: "How I integrate AI",
         p: [
           "I start from the data you already have and the place in the product where a decision is made, then add the smallest AI step that improves it, with a way to measure accuracy before and after.",
-          "At Karbon Card, aiaccountant.com reads a transaction and knows what it is: generative AI and RAG for categorisation and merchant understanding, on AWS ETL pipelines that turn raw Amazon and Walmart data into structure. At Anervea.AI, NLP and LLM pipelines turn prescriptions, diagnostics and clinical notes into summaries patients can follow.",
+          "As a founding engineer at AI Accountant, I built the systems behind aiaccountant.com: generative AI and RAG for categorisation and merchant understanding, on AWS ETL pipelines that turn raw Amazon and Walmart data into structure. At Anervea.AI, NLP and LLM pipelines turn prescriptions, diagnostics and clinical notes into summaries patients can follow.",
         ],
       },
       { h: "Proof", p: ["Transaction categorisation and merchant understanding on aiaccountant.com. Automated Forex workflows also added ₹2.9 Cr in GTV."], list: [work.aiacc, work.care] },
@@ -277,9 +277,9 @@ export const CASES: Doc[] = [
     description:
       "A multi-agent RAG platform for audit reports from SharePoint files, with chapter validation and production deployment at two audit firms.",
     kicker: "Case study · Greychain AI · 2026 · Lead engineer",
-    h1: ["Enterprise report ", "generation platform"],
+    h1: ["Report Builder", " for audit teams"],
     lede:
-      "I led the build of a platform that drafts 3,000–4,000-page audit reports from source documents. It checks each chapter against its sources and gives reviewers control over the final report. Two large audit firms use it in production.",
+      "I was the lead engineer and core technical decision-maker for Greychain’s Report Builder. It drafts 3,000–4,000-page audit reports from source documents. It checks each chapter against its sources and gives reviewers control over the final report. Two large audit firms use it in production.",
     glance: [
       ["For", "Audit practices of large firms (two in production)"],
       ["My role", "Lead engineer and core technical decision-maker"],
@@ -402,13 +402,13 @@ export const CASES: Doc[] = [
     title: "aiaccountant.com: AI Transaction Categorisation — Case Study",
     description:
       "An event-driven platform using generative AI and RAG for transaction categorisation and merchant understanding, on AWS data pipelines.",
-    kicker: "Case study · Karbon Card · 2024–2025",
+    kicker: "Case study · AI Accountant · Founding engineer · 2024–2025",
     h1: ["aiaccountant.com: ", "financial automation"],
     lede:
-      "An event-driven financial automation platform for startups and SMEs that reads a transaction and knows what it is, backed by AWS ETL pipelines that turn raw Amazon and Walmart data into AI-ready structure.",
+      "I was a founding engineer at AI Accountant, a sister company of Karbon Card under Interropac Private Limited. I built the systems that turn marketplace records into categorised transactions for startups and small businesses.",
     glance: [
       ["For", "Startups and SMEs automating their bookkeeping"],
-      ["My role", "Built the AI and data pipelines, and oversaw AWS deployment"],
+      ["My role", "Founding engineer responsible for AI, data pipelines and AWS deployment"],
       ["When", "February 2024–June 2025"],
       ["Built with", "Python, SQL, generative AI, RAG, AWS, event-driven architecture, CI/CD"],
     ],
@@ -425,7 +425,7 @@ export const CASES: Doc[] = [
           "Delivered on AWS in a CI/CD setup with automated testing and monitoring",
         ],
       },
-      { h: "Design and checks", p: ["I built the AI and data pipelines and oversaw AWS deployment. Event-driven processing handles transactions as they arrive, while standardised formats bring the source data into one view. The deployment used automated testing and monitoring; the available notes do not describe the test coverage or measurement basis for the previous performance figures."] },
+      { h: "Design and checks", p: ["I built the AI and data pipelines and oversaw AWS deployment. Event-driven processing handles transactions as they arrive, while standardised formats bring the source data into one view. The deployment used automated testing and monitoring."] },
     ],
     next: [svc.integ, svc.hire],
   },
