@@ -58,7 +58,7 @@ const projects = [
   ["Report Builder at Greychain AI", "Multi-agent system that writes 3,000–4,000-page audit reports from SharePoint documents; in production with two large audit firms (Greychain AI)."],
   ["AlfaTRx — Biopharma Intelligence", "Plain-English analytics over biopharma data using NL-SQL, RAG and semantic search, with generated charts (Anervea.AI)."],
   ["Care-Easy — Doctor's AI Companion", "Backend that turns prescriptions, diagnostics and clinical notes into patient summaries and diet plans (Anervea.AI)."],
-  ["aiaccountant.com — Financial Automation", "Founding engineer at AI Accountant. Built event-driven transaction categorisation with generative AI and RAG on AWS."],
+  ["AI Accountant — Bookkeeping Automation", "Founding engineer at AI Accountant (formerly KoreFi). Built merchant identification and transaction categorisation for bookkeeping on AWS."],
   ["Eddy", "In development: an Android app that brings saved links, screenshots and voice notes back at the moment they are useful."],
   ["Cue", "Experiment: voice control for macOS using Deepgram, the Accessibility tree and TypeSafe's Jev."],
 ];
