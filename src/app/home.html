@@ -66,8 +66,10 @@
       </button>
       <div class="fbody" role="tabpanel" id="f0p" aria-labelledby="f0t"><div class="inside">
         <div class="txt">
-          <span class="stamp" aria-hidden="true"><b>Case 01</b>Greychain AI</span>
-          <p class="kick s">Greychain AI · 2026 · Lead engineer</p>
+          <div class="case-heading">
+            <p class="kick s">Greychain AI · 2026 · Lead engineer</p>
+            <span class="stamp" aria-hidden="true"><b>Case 01</b>Greychain AI</span>
+          </div>
           <h3 class="s" style="--i:1">Report Builder — Enterprise Audit Reports</h3>
           <p class="d s" style="--i:2">As lead engineer, I made the core technical decisions behind Report Builder. Two audit firms use it to draft 3,000–4,000-page reports. It pulls PDF, DOCX and Excel files and images from SharePoint, maps them against an auto-extracted table of contents, and hands each section to its own LLM writer agent with the right reference material. Every chapter is validated, with version control, section-scoped chat assistants and AI or manual editing on top.</p>
           <ul class="wins s" style="--i:3"><li>Automates document-based report drafting</li><li>Multi-month cycles cut to weeks</li><li>Live with two large audit firms after penetration testing</li></ul>
@@ -75,15 +77,22 @@
           <a class="lnk s" style="--i:5" href="/work/report-generation-platform">Read the full case study <span class="ar" aria-hidden="true">→</span></a>
         </div>
       <div class="paper s" style="--i:2"><span class="clip" aria-hidden="true"></span>
-  <div class="viz flow" aria-hidden="true">
-          <div class="col"><span class="cap">SharePoint</span><span class="chip">PDF</span><span class="chip">DOCX</span><span class="chip">XLSX</span><span class="chip">IMG</span></div>
-          <div class="wire"><i></i><i></i><i></i></div>
-          <div class="hub">TOC<br>map</div>
-          <div class="wire"><i></i><i></i></div>
-          <div class="col"><span class="cap">Writers</span><span class="chip a lit">§1 writer</span><span class="chip a lit">§2 writer</span><span class="chip a lit">§3 writer</span></div>
-          <div class="wire"><i></i><i></i></div>
-          <div class="doc"><b></b><b></b><b></b><b></b><span>4,000 pp ✓</span></div>
+        <div class="viz sequence flow" aria-hidden="true">
+          <div class="node evidence"><strong>SharePoint</strong><small>PDF · DOCX · XLSX</small></div>
+          <svg class="routes" viewBox="0 0 300 60" preserveAspectRatio="none">
+            <path pathLength="1" d="M150 0 C150 40 50 15 50 60"/><path pathLength="1" d="M150 0V60"/><path pathLength="1" d="M150 0 C150 40 250 15 250 60"/>
+          </svg>
+          <div class="writers">
+            <div class="node"><small>§ 01</small>Writer<i></i></div>
+            <div class="node"><small>§ 02</small>Writer<i></i></div>
+            <div class="node"><small>§ 03</small>Writer<i></i></div>
+          </div>
+          <svg class="routes merge" viewBox="0 0 300 60" preserveAspectRatio="none">
+            <path pathLength="1" d="M50 0 C50 40 150 15 150 60"/><path pathLength="1" d="M150 0V60"/><path pathLength="1" d="M250 0 C250 40 150 15 150 60"/>
+          </svg>
+          <div class="node result"><svg viewBox="0 0 32 40"><path d="M2 1H20L30 11V39H2ZM20 1V11H30M8 18H24M8 24H24M8 30H18"/></svg><div><strong>Editable report</strong><small>✓ Sources checked</small></div></div>
         </div>
+        <button class="replay" type="button">↻ Replay</button>
       </div>
       </div></div>
     </div>
@@ -94,8 +103,10 @@
       </button>
       <div class="fbody" role="tabpanel" id="f1p" aria-labelledby="f1t"><div class="inside">
         <div class="txt">
-          <span class="stamp" aria-hidden="true"><b>Case 02</b>Anervea.AI</span>
-          <p class="kick s">Anervea.AI · 2025 · Led end to end</p>
+          <div class="case-heading">
+            <p class="kick s">Anervea.AI · 2025 · Led end to end</p>
+            <span class="stamp" aria-hidden="true"><b>Case 02</b>Anervea.AI</span>
+          </div>
           <h3 class="s" style="--i:1">AlfaTRx — Biopharma Intelligence</h3>
           <p class="d s" style="--i:2">An analytics chatbot that lets biopharma teams ask their data questions in plain English: NL-SQL, RAG and semantic search underneath, answers streamed back over websockets with AI-generated Highcharts built in. UX decisions were grounded in user-psychology research, as part of the build.</p>
           <ul class="wins s" style="--i:3"><li>Plain-English questions over data and documents</li></ul>
@@ -103,11 +114,22 @@
           <a class="lnk s" style="--i:5" href="/work/alfatrx-biopharma-analytics">Read the full case study <span class="ar" aria-hidden="true">→</span></a>
         </div>
       <div class="paper s" style="--i:2"><span class="clip" aria-hidden="true"></span>
-  <div class="viz chat" aria-hidden="true">
-          <div class="q"><span class="typed">Which assets moved to phase 3 this quarter?</span><span class="caret">▍</span></div>
-          <div class="how"><span class="chip a lit">NL → SQL</span><span class="chip a lit">RAG</span><span class="chip a lit">Semantic search</span></div>
-          <div class="ans"><span class="cap">Streamed answer · chart</span><div class="bars"><i style="height:40%"></i><i style="height:65%;animation-delay:.2s"></i><i style="height:52%;animation-delay:.4s"></i><i class="hi" style="height:90%;animation-delay:.6s"></i><i style="height:60%;animation-delay:.8s"></i><i style="height:72%;animation-delay:1s"></i></div></div>
+        <div class="viz sequence chat" aria-hidden="true">
+          <small>AlfaTRx · Illustrative oncology data</small>
+          <div class="question">Which lung cancer drugs entered Phase III this quarter?</div>
+          <div class="lookup"><i></i> Clinical pipeline · Trial updates</div>
+          <div class="node response">
+            <strong>Drug A entered Phase III.</strong>
+            <span>Drug B remains in Phase II.</span>
+            <div class="pipeline">
+              <div class="phase-key"><b>Asset</b><b>I</b><b>II</b><b>III</b></div>
+              <div class="drug advanced">Drug A<i></i><i></i><i></i></div>
+              <div class="drug">Drug B<i></i><i></i></div>
+            </div>
+            <small>Clinical trial phase · Highcharts</small>
+          </div>
         </div>
+        <button class="replay" type="button">↻ Replay</button>
       </div>
       </div></div>
     </div>
@@ -118,8 +140,10 @@
       </button>
       <div class="fbody" role="tabpanel" id="f2p" aria-labelledby="f2t"><div class="inside">
         <div class="txt">
-          <span class="stamp" aria-hidden="true"><b>Case 03</b>Anervea.AI</span>
-          <p class="kick s">Anervea.AI · 2025 · Backend</p>
+          <div class="case-heading">
+            <p class="kick s">Anervea.AI · 2025 · Backend</p>
+            <span class="stamp" aria-hidden="true"><b>Case 03</b>Anervea.AI</span>
+          </div>
           <h3 class="s" style="--i:1">Care-Easy — Doctor’s AI Companion</h3>
           <p class="d s" style="--i:2">Backend for a doctor-facing platform that watches patients in real time and writes its own reports: personalised diet plans, plain-language summaries, progress dashboards. NLP and LLM pipelines turn prescriptions, diagnostics and clinical notes into explanations patients can actually follow.</p>
           <ul class="wins s" style="--i:3"><li>60–70% less manual reporting</li><li>≈3× better patient comprehension (doctors’ estimate)</li><li>Hundreds of patient interactions a day</li></ul>
@@ -127,14 +151,16 @@
           <a class="lnk s" style="--i:5" href="/work/care-easy-clinical-ai">Read the full case study <span class="ar" aria-hidden="true">→</span></a>
         </div>
       <div class="paper s" style="--i:2"><span class="clip" aria-hidden="true"></span>
-  <div class="viz care" aria-hidden="true">
-          <span class="cap">Real-time monitoring</span>
-          <svg viewBox="0 0 600 80" preserveAspectRatio="none"><polyline class="ecg" points="0,40 110,40 126,40 138,10 152,70 164,40 250,40 266,40 278,10 292,70 304,40 390,40 406,40 418,10 432,70 444,40 600,40"/></svg>
-          <div class="row">
-            <div class="card"><span class="cap" style="color:var(--acc)">Patient summary</span><b></b><b></b><b></b></div>
-            <div class="col"><span class="chip a lit">Diet plan</span><span class="chip a lit">Summary</span><span class="chip a lit">Progress</span></div>
+        <div class="viz sequence care" aria-hidden="true">
+          <div class="monitor"><i></i>Patient monitoring</div>
+          <div class="visits"><span>Clinical notes</span><span>Diagnostics</span><span>Prescription</span></div>
+          <div class="node summary">
+            <div class="person"><svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="6"/><path d="M4 29C4 14 28 14 28 29"/></svg><div><strong>Patient summary</strong><small>For doctor review</small></div></div>
+            <div class="notes"><i></i><i></i><i></i></div>
+            <div class="review"><span>Progress update</span><small>✓ Ready</small></div>
           </div>
         </div>
+        <button class="replay" type="button">↻ Replay</button>
       </div>
       </div></div>
     </div>
@@ -145,8 +171,10 @@
       </button>
       <div class="fbody" role="tabpanel" id="f3p" aria-labelledby="f3t"><div class="inside">
         <div class="txt">
-          <span class="stamp" aria-hidden="true"><b>Case 04</b>AI Accountant</span>
-          <p class="kick s">AI Accountant · 2024–2025 · Founding engineer</p>
+          <div class="case-heading">
+            <p class="kick s">AI Accountant · 2024–2025 · Founding engineer</p>
+            <span class="stamp" aria-hidden="true"><b>Case 04</b>AI Accountant</span>
+          </div>
           <h3 class="s" style="--i:1">AI Accountant — Bookkeeping Automation</h3>
           <p class="d s" style="--i:2">I helped build KoreFi into AI Accountant, a bookkeeping product for finance teams. I built the systems that identify merchants and categorise bank transactions. Today, accountants can match those transactions to bills, review entries and sync them to Tally.</p>
           <ul class="wins s" style="--i:3"><li>400+ companies switched, according to AI Accountant</li><li>50% faster marketplace data processing</li></ul>
@@ -154,12 +182,29 @@
           <a class="lnk s" style="--i:5" href="/work/aiaccountant-transaction-categorisation">Read the full case study <span class="ar" aria-hidden="true">→</span></a>
         </div>
       <div class="paper s" style="--i:2"><span class="clip" aria-hidden="true"></span>
-  <div class="viz txn" aria-hidden="true">
-          <span class="cap">Raw transaction → category</span>
-          <div class="r"><span class="chip">AMZN MKTP IN*2K4</span><div class="wire"><i></i></div><span class="chip a cat">Office supplies</span></div>
-          <div class="r"><span class="chip">WALMART #3381 SUPERCTR</span><div class="wire"><i></i></div><span class="chip a cat">Groceries</span></div>
-          <div class="r"><span class="chip">UPI/AWS*SERVICES/IN</span><div class="wire"><i></i></div><span class="chip a cat">Cloud software</span></div>
+        <div class="viz sequence txn" aria-hidden="true">
+          <div class="sources">
+            <div class="node"><svg viewBox="0 0 24 24"><path d="M12 16V3M6 9L12 3L18 9M3 15V21H21V15"/></svg>Upload bills</div>
+            <small>or</small>
+            <div class="node"><svg viewBox="0 0 24 24"><path d="M9 10H7a5 5 0 0 0 0 10h4a5 5 0 0 0 5-5M15 14h2a5 5 0 0 0 0-10h-4a5 5 0 0 0-5 5M8 15l8-6"/></svg>Connect Tally</div>
+          </div>
+          <svg class="import" viewBox="0 0 240 36" preserveAspectRatio="none">
+            <path pathLength="1" d="M54 0C54 24 120 10 120 36"/><path pathLength="1" d="M186 0C186 24 120 10 120 36"/>
+          </svg>
+          <div class="node journal">
+            <strong>AI Accountant</strong>
+            <small>Fetch → Categorise → Sort by date</small>
+            <div class="entry"><time datetime="04-04">04 Apr</time>AWS<span>Cloud services</span></div>
+            <div class="entry"><time datetime="04-08">08 Apr</time>Amazon<span>Office supplies</span></div>
+          </div>
+          <div class="posting">↓ Approved entries</div>
+          <div class="node ledger">
+            <div><strong>Tally · Ledger</strong><small>✓ Synced</small></div>
+            <div class="entry"><time datetime="04-04">04 Apr</time>AWS<span>Cloud services</span></div>
+            <div class="entry"><time datetime="04-08">08 Apr</time>Amazon<span>Office supplies</span></div>
+          </div>
         </div>
+        <button class="replay" type="button">↻ Replay</button>
       </div>
       </div></div>
     </div>

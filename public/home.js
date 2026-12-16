@@ -315,7 +315,7 @@
       });
       count.textContent = '0' + (cur + 1) + ' / 0' + N;
     }
-    // the picked file lifts out of the stack (or the open one is tossed aside), then the stack re-orders and everything settles
+    // Clicks and keys switch immediately; only an actual swipe gets a toss.
     function go(n, toss, silent) {
       n = (n + N) % N; clearTimeout(timer);
       if (n === cur) { place(); return; }
@@ -326,9 +326,8 @@
           if (history.replaceState) history.replaceState(null, '', '#work/' + files[n].dataset.slug);
         }
       };
-      if (calm || silent) { land(); return; }
-      files[n].classList.add('pull');
-      if (toss) { files[cur].classList.remove('drag'); files[cur].style.transform = ''; files[cur].classList.add(toss); }
+      if (calm || silent || !toss) { land(); return; }
+      files[cur].classList.remove('drag'); files[cur].style.transform = ''; files[cur].classList.add(toss);
       timer = setTimeout(land, 230);
     }
     tabs.forEach(function (t, i) {
@@ -401,6 +400,20 @@
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
     document.querySelectorAll('[data-rv]').forEach(function (el) { io.observe(el); });
     root.classList.add('rv');
+    // Tabs overlap. CSS also requires the active file before starting a sequence.
+    var sequences = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('in-view', entry.intersectionRatio >= 0.5);
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('#files .sequence').forEach(function (el) {
+      sequences.observe(el);
+      el.nextElementSibling.addEventListener('click', function () {
+        el.getAnimations({ subtree: true }).forEach(function (animation) {
+          animation.currentTime = 0;
+        });
+      });
+    });
     // nav: mark the section in view
     var links = {};
     document.querySelectorAll('.nav a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
