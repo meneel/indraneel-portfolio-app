@@ -260,20 +260,25 @@ section.sec{padding-top:clamp(72px,9vw,132px)}
 .notes i:last-child{width:63%}
 .review{justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
 .viz.txn{align-items:stretch}
-.txn .sources{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+/* The SVG starts at 54/240 and 186/240, the centres of the outer tracks. */
+.txn .sources{display:grid;grid-template-columns:45% 10% 45%;gap:0;text-align:center}
+.txn .sources small{align-self:center}
+.txn :is(.sources,.journal,.ledger){width:100%;min-width:0}
 .txn .sources .node{padding:10px 3px;font-size:13px;font-weight:600}
 .txn .sources svg{display:block;width:21px;margin:0 auto 5px}
-.txn .import{width:100%;height:34px;stroke-width:1.1}
+.txn .import{width:100%;height:36px;overflow:visible}
+.txn .import path{stroke-width:1.1}
 .txn :is(.journal,.ledger){padding:12px clamp(9px,3%,18px)}
 .journal small{display:block;margin:3px 0 9px}
-.txn .entry{display:grid;grid-template-columns:24% 27% 49%;align-items:center;height:32px;font-size:13px;border-top:1px solid var(--line)}
+.txn .entry{display:grid;grid-template-columns:max-content minmax(max-content,1fr) minmax(0,auto);column-gap:clamp(8px,4%,20px);align-items:center;min-height:38px;padding:8px 0;font-size:13px;border-top:1px solid var(--line)}
 .txn time{font:11px var(--mono);color:var(--mute)}
-.txn .entry span{font-size:clamp(11px,3.2vw,13px);justify-self:end;color:var(--acc)}
+.txn .entry span{font-size:clamp(11px,3.2vw,13px);justify-self:end;text-align:right;color:var(--acc)}
 .txn .posting{text-align:center;padding:10px 0;font:12px var(--mono);color:var(--acc)}
 .txn .ledger{border-color:var(--acc)}
 .ledger>div:first-child{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 @media(max-width:370px){
-  .txn .entry{font-size:11px}
+  .txn .entry,.txn .sources .node{font-size:11px}
+  .txn .journal small{text-wrap:balance}
   .txn time,.txn small{font-size:10px}
 }
 @media (prefers-reduced-motion:no-preference){
@@ -297,9 +302,9 @@ section.sec{padding-top:clamp(72px,9vw,132px)}
   .file.on .in-view .notes i{animation-delay:2.5s;animation-duration:.7s}
   .file.on .in-view .notes i:nth-child(2){animation-delay:3.1s}
   .file.on .in-view .notes i:last-child{animation-delay:3.7s}
-  .file.on .txn.in-view .sources{animation:arrive .5s var(--e) both}
+  .file.on .txn.in-view .sources{animation:source-fade .4s ease both}
   .file.on .txn.in-view .import path{animation:trace .85s ease .4s both}
-  .file.on .txn.in-view .journal .entry{animation:fetch-row .5s ease 1.2s both,sort-row .65s var(--e) 3.1s both;--offset:100%}
+  .file.on .txn.in-view .journal .entry{animation:fetch-row .5s ease 1.2s both,sort-row .65s ease-in-out 3.1s both;--offset:100%}
   .file.on .txn.in-view .journal .entry:last-child{--offset:-100%}
   .file.on .txn.in-view .journal span{animation:stream .65s ease 1.9s both}
   .file.on .txn.in-view .journal .entry:last-child span{animation-delay:2.25s}
@@ -308,8 +313,9 @@ section.sec{padding-top:clamp(72px,9vw,132px)}
   .file.on .txn.in-view .ledger .entry:last-child{animation-delay:4.7s}
   .file.on .txn.in-view .ledger small{animation:fetch-row .4s ease 5.3s both}
 }
+@keyframes source-fade{from{opacity:.5}}
 @keyframes fetch-row{from{opacity:0;translate:0 -5px}to{opacity:1;translate:0 0}}
-@keyframes sort-row{from{transform:translateY(var(--offset))}50%{opacity:.2}to{transform:translateY(0)}}
+@keyframes sort-row{from{transform:translateY(var(--offset))}45%,55%{opacity:0}to{transform:translateY(0)}}
 @keyframes arrive{from{opacity:.52;transform:translateY(4px)}}
 @keyframes write-line{from{transform:scaleX(0)}}
 @keyframes stream{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
