@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- full page loads on purpose: the homepage is static HTML whose /home.js runs once per document */
+import Script from "next/script";
 import type { Metadata } from "next";
 import type { Doc, Item } from "./content";
 import { readHomeMarkup } from "./home-markup";
@@ -119,7 +120,7 @@ export function DocPage({ d }: { d: Doc }) {
         <div dangerouslySetInnerHTML={{ __html: contactBlock() }} />
         <footer><span>Indraneel Dutta · AI Engineer · India</span><a href="/">Back to the homepage ↑</a></footer>
       </main>
-      <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      <Script id="subpage-theme" strategy="afterInteractive">{themeScript}</Script>
     </>
   );
 }

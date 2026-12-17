@@ -371,14 +371,14 @@ section.sec{padding-top:clamp(72px,9vw,132px)}
 .chain b{color:var(--acc);font-weight:400}
 
 /* ── case files: four folders in a rack; the open one is pulled to the front, the rest peek by their index tabs ── */
-.files{--off:14px;--tab:54px;--pull:-80px;--spring:cubic-bezier(.34,1.3,.5,1)}
+.files{--off:6px;--tab:78px;--pull:-80px;--spring:cubic-bezier(.34,1.3,.5,1)}
 .file{position:relative;margin-top:calc(var(--tab) + 18px)}
-.ftab{position:absolute;bottom:100%;left:0;display:grid;align-content:center;gap:2px;width:100%;height:var(--tab);padding:0 14px;background:var(--card);border-radius:10px 10px 0 0;box-shadow:inset 0 1px 0 rgba(var(--fg),.12),inset 1px 0 0 rgba(var(--fg),.06),inset -1px 0 0 rgba(var(--fg),.06)}
+.ftab{position:absolute;bottom:100%;left:0;display:grid;align-content:center;gap:5px;width:100%;height:var(--tab);padding:0 14px;background:var(--card);border-radius:10px 10px 0 0;box-shadow:inset 0 1px 0 rgba(var(--fg),.12),inset 1px 0 0 rgba(var(--fg),.06),inset -1px 0 0 rgba(var(--fg),.06)}
 .f-no{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--acc)}
 .f-no i{font-style:normal}
-.f-title{display:none;font-size:15px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
-.f-num{font-size:16px;line-height:1.1;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
-.f-num small{display:none}
+.f-title{display:none;font-size:14px;line-height:1.15;font-weight:500;letter-spacing:-.02em;color:var(--body)}
+.f-category{font-size:clamp(16px,1.45vw,21px);line-height:1.1;font-weight:700;letter-spacing:-.03em;transition:color .3s}
+.js .file.on .f-category{color:var(--acc)}
 .fbody{position:relative;height:100%;background:var(--card) linear-gradient(rgba(var(--fg),.022) 1px,transparent 1px) 0 0/100% 4px;border-radius:0 0 10px 10px;box-shadow:inset 0 1px 0 rgba(var(--fg),.12),0 -14px 34px rgba(var(--sh),var(--sha))}
 .inside{display:grid;gap:26px;padding:22px 16px 26px}
 .inside .txt{position:relative}
@@ -400,9 +400,9 @@ section.sec{padding-top:clamp(72px,9vw,132px)}
 .live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* with JS: the four files share one cell and stack in depth */
-.js .files{padding-top:calc(var(--tab) + var(--off)*3);perspective:1800px}
+.js .files{padding-top:calc(var(--tab) + var(--off)*3)}
 .js .rack{display:grid;touch-action:pan-y}
-.js .file{grid-area:1/1;margin:0;transform-origin:50% 100%;transform:translateY(calc(var(--d,0)*var(--off)*-1 + var(--lift,0px))) rotateX(calc(var(--d,0)*var(--tilt,1.2deg)));filter:brightness(calc(1 - var(--d,0)*var(--dim)));transition:transform .38s var(--e),filter .28s}
+.js .file{grid-area:1/1;margin:0;transform-origin:50% 100%;transform:translateY(calc(var(--d,0)*var(--off)*-1 + var(--lift,0px)));filter:brightness(calc(1 - var(--d,0)*var(--dim)));transition:transform .38s var(--e),filter .28s}
 .js .file.toss-l{transform:translateX(-58%) rotate(-5deg);transition-duration:.24s}
 .js .file.toss-r{transform:translateX(58%) rotate(5deg);transition-duration:.24s}
 .js .file.drag{transition:none}
@@ -423,13 +423,15 @@ section.sec{padding-top:clamp(72px,9vw,132px)}
 .shelf button:hover{background:var(--accent);color:var(--on)}
 .shelf output{min-width:62px;text-align:center;font-size:13px;color:var(--text);white-space:nowrap}
 .shelf div{flex:none}
-@media (max-width:759px){.js .ftab{justify-items:center;padding:0 4px}.f-no i{display:none}.stamp{font-size:9px;padding:5px}.stamp b{font-size:13px}.case-heading .kick{font-size:10px}}
+@media (max-width:759px){
+  .js .ftab{padding:0 1px;text-align:center}
+  .f-category{font-size:clamp(11px,3.1vw,15px);letter-spacing:-.035em}
+  .f-category span{display:block}
+  .f-no i{display:none}
+  .stamp{font-size:9px;padding:5px}.stamp b{font-size:13px}.case-heading .kick{font-size:10px}}
 @media (min-width:760px){
-  .files{--off:34px;--tab:88px;--pull:-150px}
-  .ftab{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:0 18px;align-content:center}
-  .f-title{display:block;grid-column:1/-1;grid-row:2}
-  .f-num{display:flex;align-items:baseline;gap:8px;font-size:22px;transition:color .3s}
-  .js .file.on .f-num{color:var(--acc)}
+  .files{--off:10px;--tab:116px;--pull:-150px}
+  .f-title{display:block}
   .inside{padding:30px 28px 34px}
 }
 @media (min-width:980px){
@@ -540,7 +542,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv [data-rv]{opacity:1;transform:none}
   .js .pane .s,.js .file .s{opacity:1;transform:none}
-  .files{--tilt:0deg}
 }
 
 /* services: one offer per row (what it is, what you get, proof), then ways to work and the next step */
